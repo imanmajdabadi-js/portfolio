@@ -67,7 +67,7 @@ test.describe('reduced motion', () => {
   });
 });
 
-test('?webgl=0 journey: fallback poster, every chapter reachable, contact form present', async ({
+test('?webgl=0 journey: fallback poster, every chapter reachable, contact links present', async ({
   page,
 }) => {
   await page.goto('/en?webgl=0&debug'); // ?debug exposes window.__experience in prod builds

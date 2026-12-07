@@ -17,7 +17,7 @@ describe('yaml provider', () => {
     expect((await p.getExperience('en')).length).toBe(4);
     expect((await p.getEngineering('en')).layers.length).toBe(2);
     expect((await p.getHuman('en')).photos).toEqual(['beyond-portrait', 'beyond-candid-1', 'beyond-candid-2']);
-    expect((await p.getContact('en')).cta).toBe("Let's Build Something Meaningful.");
+    expect((await p.getContact('en')).intro).toBeTruthy();
     expect((await p.getMedia('en')).length).toBe(15);
     const ui = await p.getUiMessages('fa');
     expect(ui).toHaveProperty('nav');

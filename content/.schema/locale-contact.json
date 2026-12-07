@@ -6,117 +6,16 @@
       "type": "object",
       "properties": {
         "status": {
-          "enum": ["draft", "reviewed"]
+          "enum": [
+            "draft",
+            "reviewed"
+          ]
         }
       }
-    },
-    "cta": {
-      "type": "string",
-      "minLength": 1
     },
     "intro": {
       "type": "string",
       "minLength": 1
-    },
-    "form": {
-      "type": "object",
-      "properties": {
-        "labels": {
-          "type": "object",
-          "properties": {
-            "name": {
-              "type": "string",
-              "minLength": 1
-            },
-            "email": {
-              "type": "string",
-              "minLength": 1
-            },
-            "message": {
-              "type": "string",
-              "minLength": 1
-            }
-          },
-          "required": ["name", "email", "message"],
-          "additionalProperties": false
-        },
-        "placeholders": {
-          "type": "object",
-          "properties": {
-            "name": {
-              "type": "string",
-              "minLength": 1
-            },
-            "email": {
-              "type": "string",
-              "minLength": 1
-            },
-            "message": {
-              "type": "string",
-              "minLength": 1
-            }
-          },
-          "required": ["name", "email", "message"],
-          "additionalProperties": false
-        },
-        "submit": {
-          "type": "string",
-          "minLength": 1
-        },
-        "sending": {
-          "type": "string",
-          "minLength": 1
-        },
-        "success": {
-          "type": "string",
-          "minLength": 1
-        },
-        "errors": {
-          "type": "object",
-          "properties": {
-            "required": {
-              "type": "string",
-              "minLength": 1
-            },
-            "email": {
-              "type": "string",
-              "minLength": 1
-            },
-            "tooShort": {
-              "type": "string",
-              "minLength": 1
-            },
-            "tooLong": {
-              "type": "string",
-              "minLength": 1
-            },
-            "rateLimited": {
-              "type": "string",
-              "minLength": 1
-            },
-            "server": {
-              "type": "string",
-              "minLength": 1
-            },
-            "network": {
-              "type": "string",
-              "minLength": 1
-            }
-          },
-          "required": [
-            "required",
-            "email",
-            "tooShort",
-            "tooLong",
-            "rateLimited",
-            "server",
-            "network"
-          ],
-          "additionalProperties": false
-        }
-      },
-      "required": ["labels", "placeholders", "submit", "sending", "success", "errors"],
-      "additionalProperties": false
     },
     "links": {
       "type": "object",
@@ -134,10 +33,17 @@
           "minLength": 1
         }
       },
-      "required": ["email", "linkedin", "github"],
+      "required": [
+        "email",
+        "linkedin",
+        "github"
+      ],
       "additionalProperties": false
     }
   },
-  "required": ["cta", "intro", "form", "links"],
+  "required": [
+    "intro",
+    "links"
+  ],
   "additionalProperties": false
 }

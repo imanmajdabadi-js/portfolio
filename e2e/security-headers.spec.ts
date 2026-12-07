@@ -47,10 +47,4 @@ test.describe('security headers + CSP (production build)', () => {
     });
   }
 
-  test('/api/contact sends the headers too', async ({ request }) => {
-    const res = await request.get('/api/contact');
-    expect(res.status()).toBe(405);
-    if (!res.headers()['x-content-type-options']) test.skip(!process.env.CI, 'dev server');
-    expect(res.headers()['x-content-type-options']).toBe('nosniff');
-  });
 });

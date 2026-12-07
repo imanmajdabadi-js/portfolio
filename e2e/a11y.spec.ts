@@ -89,23 +89,6 @@ for (const locale of LOCALES) {
         await scan(page);
       });
 
-      test('contact error and success states', async ({ page }) => {
-        await open(page, locale, theme, '#connection');
-        const form = page.locator('[data-contact-form]');
-        await form.locator('button[type="submit"]').click();
-        await expect(form.locator('[aria-invalid="true"]').first()).toBeVisible();
-        await scan(page, '[data-contact-form]');
-
-        await page.route('**/api/contact', (route) =>
-          route.fulfill({ status: 200, json: { ok: true } }),
-        );
-        await form.locator('#contact-name').fill('Ada Lovelace');
-        await form.locator('#contact-email').fill('ada@example.com');
-        await form.locator('#contact-message').fill('Hello, this is a test message.');
-        await form.locator('button[type="submit"]').click();
-        await expect(form.locator('[data-state="success"]')).toBeVisible();
-        await scan(page, '[data-contact-form]');
-      });
     });
   }
 }
