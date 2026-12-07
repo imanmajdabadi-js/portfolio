@@ -1,6 +1,8 @@
 /* Chapter 09 scrubbed styles. `--hp` is chapter progress 0..1 (default 1 = fully revealed). */
 .root {
   --hp: 1;
+  position: relative;
+  overflow-x: clip;
 }
 
 /* Photo reveal: gentle clip-path wipe + scale 1.06 -> 1, driven by --r (0..1 per photo). */
