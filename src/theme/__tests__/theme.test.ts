@@ -63,7 +63,7 @@ describe('scene theme lerp', () => {
     expect(out.fogNear).toBe((d.fogNear + l.fogNear) / 2);
     expect(out.ambient).toBeCloseTo((d.ambient + l.ambient) / 2);
     expect(out.clear[0]).toBeCloseTo((d.clear[0] + l.clear[0]) / 2);
-    expect(out.lineAlpha).toBeCloseTo(0.3);
+    expect(out.lineAlpha).toBeCloseTo((d.lineAlpha + l.lineAlpha) / 2);
   });
   it('endpoints and clamping', () => {
     const d = sceneThemes.dark;

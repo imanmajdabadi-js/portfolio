@@ -18,13 +18,13 @@
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: #f4f3ef;
-  --surface: #ffffff;
-  --surface-2: #eceae4;
-  --text: #12141a;
-  --muted: #5b6070;
-  --line: #d6d3cb;
-  --accent: #3a55e0;
+  --bg: #f3eee4;
+  --surface: #fbf8f2;
+  --surface-2: #e9e2d4;
+  --text: #1b1d24;
+  --muted: #5e5a52;
+  --line: #d5ccba;
+  --accent: #2f4bd6;
   --accent-2: #0f9d82;
   --danger: #c62828;
   --success: #0f7a63;
@@ -49,6 +49,11 @@
 }
 @utility font-body {
   font-family: var(--font-body);
+}
+
+/* Light mode: fine paper grain (inline SVG noise, no network request). */
+:root[data-theme='light'] body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0 0.12 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 body {
