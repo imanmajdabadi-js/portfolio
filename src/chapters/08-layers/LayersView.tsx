@@ -14,10 +14,11 @@ export interface LayerView {
 }
 
 /**
- * CSS 3D exploded stack for `low` tier / no WebGL. `--explode` is written straight to the DOM
- * from a store subscription (no React re-render per frame).
+ * Isometric tower of stacked slabs. Pure CSS 3D driven by the scroll progress: `--explode`
+ * is written straight to the DOM from a store subscription (no React re-render per frame).
+ * Slabs keep the document order in both LTR and RTL; only the active slab is lifted.
  */
-function CardStack({ layers, active, dir }: { layers: LayerView[]; active: number; dir: 'ltr' | 'rtl' }) {
+function CardStack({ layers, active }: { layers: LayerView[]; active: number; dir: 'ltr' | 'rtl' }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const write = (p: number) => {
@@ -33,46 +34,41 @@ function CardStack({ layers, active, dir }: { layers: LayerView[]; active: numbe
     });
   }, []);
   const mid = (layers.length - 1) / 2;
-  // In RTL, flip the Z rotation so cards fan in the correct visual direction
-  const rotateZ = dir === 'rtl' ? '22deg' : '-22deg';
-  // In RTL, reverse the stacking order so the active card appears on the correct side
-  const zIndexMultiplier = dir === 'rtl' ? -1 : 1;
-  // Wider container for RTL to accommodate fanned cards + Persian text
-  const containerMaxWidth = dir === 'rtl' ? 'max-w-md' : 'max-w-sm';
-  // RTL needs larger gap & lift so fanned cards separate cleanly; LTR keeps original values
-  const gapMultiplier = dir === 'rtl' ? '4.5rem' : '2.2rem';
-  const activeLift = dir === 'rtl' ? '2.5rem' : '0.8rem';
 
   return (
     <div
       aria-hidden="true"
       data-layers-cards
-      className={`relative mx-auto h-56 w-full ${containerMaxWidth} overflow-x-clip [perspective:900px] sm:h-72`}
+      className="relative mx-auto h-64 w-full max-w-sm overflow-hidden [perspective:1000px] sm:h-80"
     >
       <div
         ref={ref}
-        className={`absolute inset-0 [transform:translateY(-0.5rem)_rotateX(55deg)_rotateZ(${rotateZ})] [--explode:0] [--gap:calc(0.25rem+var(--explode)*${gapMultiplier})] [transform-style:preserve-3d]`}
+        className="absolute inset-0 [--explode:0] [transform-style:preserve-3d]"
+        style={{
+          transform: 'rotateX(58deg) rotateZ(-38deg)',
+          ['--gap' as string]: 'calc(0.35rem + var(--explode) * 2.6rem)',
+        } as CSSProperties}
       >
         {layers.map((l, i) => {
           const on = i === active;
-          // In RTL, reverse the Z stacking order
-          const zOffset = (mid - i) * zIndexMultiplier;
+          const z = (i - mid) * 1;
           return (
             <div
               key={l.id}
               data-active={on}
-              className={`absolute start-1/2 top-1/2 flex h-28 min-w-[12rem] max-w-[16rem] items-center justify-center rounded-xl border px-3 text-center text-sm font-medium transition-[border-color,background-color,color,z-index] duration-300 motion-reduce:transition-none sm:h-36 ${
-                on ? 'border-accent bg-surface-2 text-text z-10' : 'border-line bg-surface text-muted'
+              className={`absolute start-1/2 top-1/2 h-40 w-52 rounded-xl border transition-[border-color,background-color,box-shadow] duration-300 motion-reduce:transition-none sm:h-44 sm:w-60 ${
+                on
+                  ? 'border-accent bg-surface-2 shadow-[0_0_32px_-8px_var(--color-accent)]'
+                  : 'border-line bg-surface/80'
               }`}
-              style={
-                {
-                  '--lift': on ? activeLift : '0rem',
-                  transform: `translate(-50%, -50%) translateZ(calc(${zOffset} * var(--gap) + var(--lift)))`,
-                  zIndex: on ? 10 : undefined,
-                } as CSSProperties
-              }
+              style={{
+                transform: `translate(-50%, -50%) translateZ(calc(${z} * var(--gap) + ${on ? '0.8rem' : '0rem'}))`,
+                zIndex: on ? 10 : undefined,
+              }}
             >
-              <span dir={dir}>{l.title}</span>
+              <span className={`absolute start-3 top-2 font-mono text-xs tabular-nums ${on ? 'text-accent' : 'text-muted'}`}>
+                {String(i + 1).padStart(2, '0')}
+              </span>
             </div>
           );
         })}
@@ -86,7 +82,6 @@ export function LayersView({ layers, dir }: { layers: LayerView[]; dir: 'ltr' | 
   const t = useTranslations('layers');
   const format = useFormatter();
   const active = useExperience((s) => activeLayer(s.chapterProgress.layers));
-  const fallback = useExperience((s) => s.tier === 'low' || !s.webgl);
   const pad = (n: number) => format.number(n, { minimumIntegerDigits: 2, useGrouping: false });
   const total = Math.min(LAYER_COUNT, layers.length);
 
@@ -175,7 +170,7 @@ export function LayersView({ layers, dir }: { layers: LayerView[]; dir: 'ltr' | 
           </ul>
         </nav>
       </div>
-      {fallback ? <CardStack layers={layers} active={active} dir={dir} /> : null}
+      <CardStack layers={layers} active={active} dir={dir} />
     </div>
   );
 }
