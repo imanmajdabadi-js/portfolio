@@ -17,3 +17,6 @@ next-env.d.ts
 /public/draco/
 /public/basis/
 /public/detect-gpu/
+
+# Vitest cache
+.vitest/
