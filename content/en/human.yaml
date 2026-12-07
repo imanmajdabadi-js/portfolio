@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../.schema/locale-human.json
 heading: "I build interfaces, but there's more to me than pixels and components."
 paragraphs:
-  - "I came into software development from a background in law. Maybe that's why I've always been interested in the people behind systems, decisions, and the products we build."
-  - "For me, frontend development is more than putting interfaces together. I like understanding why a product exists, what problem it solves, and how the experience can be made better."
-  - "Beyond code, I'm still the same curious person who enjoys learning new things, looking at ideas from different perspectives, and working with people who care about what they create."
+  - "I came to software from law. Maybe that's why I've always cared about the people behind a system and the decisions that shape it."
+  - "For me, frontend work is more than assembling screens. I want to know why a product exists, what problem it solves, and how using it can be easier."
+  - "Outside of code I'm still curious. I like learning new things, looking at ideas from more than one side, and working with people who enjoy building."
 pullQuote: "A little more about the person behind the pixels."

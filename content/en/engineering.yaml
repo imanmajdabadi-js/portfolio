@@ -1,24 +1,24 @@
 # yaml-language-server: $schema=../.schema/locale-engineering.json
-intro: 'These are the layers I think about when building frontends. Not a checklist — just what matters when code meets reality.'
+intro: 'These are the seven things I keep in mind when I build frontends. Most of them I learned from real projects, not from a list.'
 layers:
   ui:
     title: UI
-    description: "Components that work right — semantic HTML, scalable CSS, React patterns that don't leak into next sprint."
+    description: "Components that work: semantic HTML, CSS that can grow, and React code that doesn't create trouble next sprint."
   state:
     title: State
-    description: 'Local state stays local, server state via React Query, no stale renders or race conditions.'
+    description: 'I keep local state local, manage server state with React Query, and try to avoid stale renders and race conditions.'
   data:
     title: Data
-    description: 'Data flows on Suspense with optimistic updates so UI stays honest — type-safe from API to component.'
+    description: 'I read data with Suspense and use optimistic updates so the UI feels fast, and keep types intact from the API to the component.'
   api:
     title: API
-    description: 'OpenAPI contracts, generated types, versioning as team conversation — protocol matters less than discipline.'
+    description: 'OpenAPI contracts, generated types, and API versioning, which the team needs to agree on.'
   architecture:
     title: Architecture
-    description: "Feature-based folders, domain logic out of components, clear boundaries so new pages don't require rewrites."
+    description: "I organize folders by feature, keep domain logic out of components, and draw clear boundaries so a new page doesn't mean a rewrite."
   performance:
     title: Performance
-    description: 'Measure first — bundle analysis, Core Web Vitals — ship only what actually moves the needle.'
+    description: 'I measure first, then optimize: bundle analysis and Core Web Vitals, and I ship only code that makes a real difference.'
   accessibility:
     title: Accessibility
-    description: "Semantic, keyboard-navigable, screen-reader tested — ARIA only when HTML isn't enough, not a checklist."
+    description: "Semantic HTML, keyboard navigation, and testing with a screen reader. I use ARIA only when HTML isn't enough."
