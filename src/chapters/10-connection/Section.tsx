@@ -1,11 +1,11 @@
 import { getLocale, getTranslations } from 'next-intl/server';
-import { ContactForm } from '@/features/contact/ContactForm';
 import { getContentProvider } from '@/content/provider';
 import { formatPhoneForLocale } from '@/lib/numerals';
 import type { Locale } from '@/i18n/config';
 import type { ChapterSectionProps } from '../types';
 import { definition } from './definition';
 import { RevealWords } from './RevealWords';
+import { EmailStage } from './EmailStage';
 
 const iconProps = {
   'aria-hidden': true,
@@ -43,7 +43,7 @@ const PhoneIcon = () => (
 
 const isUrl = (v: string | null | undefined): v is string => !!v && /^https?:\/\//i.test(v);
 const isEmail = (v: string | null | undefined): v is string => !!v && /^[^\s@]+@[^\s@]+$/.test(v);
-const isPhone = (v: string | null | undefined): v is string => !!v && /^TODO:/.test(v) === false && v.trim().length > 0;
+const isPhone = (v: string | null | undefined): v is string => !!v && !/^TODO:/.test(v) && v.trim().length > 0;
 
 const linkClass =
   'inline-flex min-h-12 items-center gap-2 rounded-full border border-line bg-surface/70 px-5 py-3 ' +
@@ -76,88 +76,55 @@ export async function Section({ title, hideTitle = false, children }: ChapterSec
       style={{ minHeight: `${definition.length * 100}svh` }}
       className="relative"
     >
-      <div className="mx-auto flex min-h-svh w-full max-w-6xl flex-col justify-center gap-10 px-6 py-24 md:px-10">
+      <div className="mx-auto flex min-h-svh w-full max-w-6xl flex-col justify-center gap-12 px-6 py-24 md:px-10">
         <h2 id={headingId} className={hideTitle ? 'sr-only' : 'text-muted text-sm tracking-wide'}>
           {title}
         </h2>
 
-        <p
-          data-testid="contact-cta"
-          className="font-display text-text text-5xl leading-[1.05] text-balance sm:text-7xl lg:text-8xl"
-        >
-          <RevealWords text={contact.cta} />
+        <p className="text-muted max-w-2xl text-lg leading-relaxed [overflow-wrap:anywhere]">
+          <RevealWords text={contact.intro} />
         </p>
 
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-          <div className="flex flex-col gap-8">
-            <p className="text-muted max-w-prose text-lg [overflow-wrap:anywhere]">
-              {contact.intro}
-            </p>
+        {email && <EmailStage email={email} label={t('links.email')} />}
 
-            <div className="flex flex-col gap-4">
-              <h3 className="text-muted text-sm">{t('links.heading')}</h3>
-              <ul className="flex flex-wrap gap-3" role="list">
-                {email && (
-                  <li>
-                    <a href={`mailto:${email}`} className={linkClass}>
-                      <MailIcon />
-                      <span>{contact.links.email}</span>
-                    </a>
-                  </li>
-                )}
-                {linkedin && (
-                  <li>
-                    <a
-                      href={linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={linkClass}
-                    >
-                      <LinkedInIcon />
-                      <span>{contact.links.linkedin}</span>
-                      <span className="sr-only"> {external}</span>
-                    </a>
-                  </li>
-                )}
-                {github && (
-                  <li>
-                    <a
-                      href={github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={linkClass}
-                    >
-                      <GitHubIcon />
-                      <span>{contact.links.github}</span>
-                      <span className="sr-only"> {external}</span>
-                    </a>
-                  </li>
-                )}
-                {phone && (
-                  <li>
-                    <a href={`tel:${phone.replace(/\s/g, '')}`} className={linkClass}>
-                      <PhoneIcon />
-                      <span>{contact.links.phone}</span>
-                      <span dir="ltr">{formatPhoneForLocale(phone, locale)}</span>
-                    </a>
-                  </li>
-                )}
-              </ul>
-            </div>
-
-            {/* Personal note */}
-            <div className="border-line/50 pt-6 text-muted text-sm">
-              <p>
-                {locale === 'fa'
-                  ? 'بدون ربات، بدون قالب آماده — فقط یک مکالمه واقعی.'
-                  : 'No bots, no templates — just a real conversation.'}
-              </p>
-            </div>
-          </div>
-
-          <div id="contact-form">
-            <ContactForm content={contact.form} locale={locale} />
-          </div>
+        <div className="flex flex-col gap-4 pt-4 sm:pt-6">
+          <ul className="flex flex-wrap gap-3" role="list">
+            {email && (
+              <li>
+                <a href={`mailto:${email}`} className={linkClass}>
+                  <MailIcon />
+                  <span>{contact.links.email}</span>
+                </a>
+              </li>
+            )}
+            {linkedin && (
+              <li>
+                <a href={linkedin} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                  <LinkedInIcon />
+                  <span>{contact.links.linkedin}</span>
+                  <span className="sr-only"> {external}</span>
+                </a>
+              </li>
+            )}
+            {github && (
+              <li>
+                <a href={github} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                  <GitHubIcon />
+                  <span>{contact.links.github}</span>
+                  <span className="sr-only"> {external}</span>
+                </a>
+              </li>
+            )}
+            {phone && (
+              <li>
+                <a href={`tel:${phone.replace(/\s/g, '')}`} className={linkClass}>
+                  <PhoneIcon />
+                  <span>{contact.links.phone}</span>
+                  <span dir="ltr">{formatPhoneForLocale(phone, locale)}</span>
+                </a>
+              </li>
+            )}
+          </ul>
         </div>
 
         {children}
