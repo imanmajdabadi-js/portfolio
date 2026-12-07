@@ -31,7 +31,9 @@ export function toEasternArabicNumerals(input: string): string {
  */
 export function formatPhoneForLocale(phone: string, locale: Locale): string {
   if (locale === 'fa') {
-    return toEasternArabicNumerals(phone);
+    // Eastern Arabic digits are RTL-classed under bidi, so spaces between groups would flip
+    // the order of the groups. An LRM after each space keeps the number in its written order.
+    return toEasternArabicNumerals(phone).replace(/ /g, ' \u200E');
   }
   return phone;
 }

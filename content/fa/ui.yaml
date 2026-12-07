@@ -41,17 +41,8 @@ common:
 contact:
   links:
     heading: تماس مستقیم
+    email: ایمیل
     external: (در تب جدید باز می‌شود)
-  form:
-    legend: ارسال پیام
-    charCount: '{count, number} / {max, number}'
-    summary: لطفاً فیلدهای مشخص‌شده را اصلاح کنید و دوباره تلاش کنید.
-    errorTitle: پیام شما ارسال نشد
-    retry: تلاش دوباره
-    successTitle: پیام ارسال شد
-    sendAnother: ارسال پیام دیگر
-    notConfigured: فرم تماس در حال حاضر در دسترس نیست. لطفاً از پیوند ایمیل استفاده کنید.
-    validation: برخی اطلاعات پذیرفته نشد. لطفاً فیلدها را بررسی کنید و دوباره تلاش کنید.
   footer:
     copyright: '© {year} {name}'
     backToTop: بازگشت به بالا

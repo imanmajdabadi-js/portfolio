@@ -40,17 +40,8 @@ common:
 contact:
   links:
     heading: Reach me directly
+    email: Email
     external: (opens in a new tab)
-  form:
-    legend: Send a message
-    charCount: '{count, number} / {max, number}'
-    summary: Please fix the highlighted fields and try again.
-    errorTitle: Your message was not sent
-    retry: Try again
-    successTitle: Message sent
-    sendAnother: Send another message
-    notConfigured: The contact form is not available right now. Please use the email link instead.
-    validation: Some details were not accepted. Please check the fields and try again.
   footer:
     copyright: '© {year} {name}'
     backToTop: Back to top
