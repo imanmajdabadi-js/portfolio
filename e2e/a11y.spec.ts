@@ -25,14 +25,8 @@ const CHAPTERS = [
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 
 async function open(page: Page, locale: string, theme: string, hash = '') {
-  await page.addInitScript((t) => {
-    try {
-      localStorage.setItem('theme', t);
-    } catch {
-      /* storage unavailable */
-    }
-  }, theme);
   await page.goto(`/${locale}${hash}`);
+  if (theme === 'light') await page.locator('[data-theme-toggle]').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
   // Hydrated once an interactive list flags itself.
   await page.locator('ol[data-ready="true"]').first().waitFor({ state: 'attached' });

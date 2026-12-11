@@ -1,6 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
 import { CHAPTER_IDS, createPatchBatcher, experienceStore, initialChapterProgress } from '../store';
-import { activeChapterAt, chapterRange, chapterScrollY, rangeProgress } from '../scroll';
+import {
+  activeChapterAt,
+  chapterEntryOffset,
+  chapterRange,
+  chapterScrollY,
+  rangeProgress,
+} from '../scroll';
 import { normalizePointer } from '../pointer';
 
 describe('store', () => {
@@ -60,6 +66,12 @@ describe('progress math', () => {
     expect(chapterScrollY(1000, 3000, 800, 0.5)).toBe(2100);
     expect(chapterScrollY(1000, 3000, 800, 2)).toBe(3200);
     expect(chapterScrollY(1000, 3000, 800, -1)).toBe(1000);
+  });
+  it('uses readable entry points for animated chapters', () => {
+    expect(chapterEntryOffset('law-to-logic')).toBe(0.25);
+    expect(chapterEntryOffset('bootcamp')).toBe(0.2);
+    expect(chapterEntryOffset('orbit')).toBe(0.2);
+    expect(chapterEntryOffset('projects')).toBe(0);
   });
   it('active chapter by viewport center', () => {
     const boxes = [

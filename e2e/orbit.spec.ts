@@ -3,10 +3,10 @@ import { expect, test, type Page } from '@playwright/test';
 
 const COMPANIES = {
   en: [
-    'Danesh va Fanavari Bamdad',
-    'Golpakhsh Aval / Golrang Industrial Group',
-    'Nami Gasht Iranian',
     'Rashin Teb Salamat',
+    'Nami Gasht Iranian',
+    'Golpakhsh Aval / Golrang Industrial Group',
+    'Danesh va Fanavari Bamdad',
   ],
 };
 
@@ -33,6 +33,25 @@ async function tabIntoOrbit(page: Page) {
 
 for (const locale of ['en', 'fa'] as const) {
   test.describe(`orbit ${locale}`, () => {
+    test('header opens the orbit view with details visible; selecting a node updates them', async ({
+      page,
+    }) => {
+      await page.goto(`/${locale}`);
+      await page
+        .getByRole('link', { name: locale === 'fa' ? 'سوابق کاری' : 'Experience', exact: true })
+        .click();
+
+      const core = page.locator('#orbit [data-orbit-stage] > div[style*="visibility"]');
+      await expect(core).toHaveCSS('visibility', 'visible');
+      const panel = page.locator('#orbit [data-orbit-panel]');
+      await expect(panel).toBeVisible();
+      await expect(activePanelTitle(page)).toBeVisible();
+
+      await page.locator('#orbit ol button').nth(1).click({ force: true });
+      await expect(panel).toBeVisible();
+      await expect(activePanelTitle(page)).toBeVisible();
+    });
+
     test('Tab enters once, arrows move (mirrored in fa), click focuses a node', async ({
       page,
     }) => {

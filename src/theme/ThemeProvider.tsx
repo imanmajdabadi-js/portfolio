@@ -10,7 +10,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from 'react';
-import { THEME_STORAGE_KEY, isTheme, resolveTheme, type Theme } from './tokens';
+import { DEFAULT_THEME, isTheme, type Theme } from './tokens';
 
 interface ThemeContextValue {
   theme: Theme;
@@ -20,19 +20,9 @@ interface ThemeContextValue {
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
-const LIGHT_QUERY = '(prefers-color-scheme: light)';
-
-function readStored(): unknown {
-  try {
-    return localStorage.getItem(THEME_STORAGE_KEY);
-  } catch {
-    return null;
-  }
-}
-
 function readDom(): Theme {
   const attr = document.documentElement.dataset.theme;
-  return isTheme(attr) ? attr : resolveTheme(readStored(), window.matchMedia(LIGHT_QUERY).matches);
+  return isTheme(attr) ? attr : DEFAULT_THEME;
 }
 
 function subscribeDom(cb: () => void) {
@@ -64,28 +54,10 @@ export function ThemeProvider({
 
   useEffect(() => {
     onChangeRef.current?.(readDom());
-    const mq = window.matchMedia(LIGHT_QUERY);
-    const onOs = (e: MediaQueryListEvent) => {
-      if (!isTheme(readStored())) apply(resolveTheme(null, e.matches));
-    };
-    const onStorage = (e: StorageEvent) => {
-      if (e.key === THEME_STORAGE_KEY) apply(resolveTheme(e.newValue, mq.matches));
-    };
-    mq.addEventListener('change', onOs);
-    window.addEventListener('storage', onStorage);
-    return () => {
-      mq.removeEventListener('change', onOs);
-      window.removeEventListener('storage', onStorage);
-    };
   }, [apply]);
 
   const setTheme = useCallback(
     (next: Theme) => {
-      try {
-        localStorage.setItem(THEME_STORAGE_KEY, next);
-      } catch {
-        /* storage unavailable: choice lasts for this page view only */
-      }
       apply(next);
     },
     [apply],

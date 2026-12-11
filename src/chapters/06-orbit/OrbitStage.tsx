@@ -126,9 +126,9 @@ export function OrbitStage({ entries, core, articles }: Props) {
       const h = stage.clientHeight;
       const compact = w < 768;
       const side = s.dir === 'rtl' ? -1 : 1;
-      const cx = compact ? w / 2 : w * (0.5 - 0.15 * side);
+      const cx = compact ? w / 2 : w * (0.5 - 0.065 * side);
       const cy = compact ? h * 0.36 : h * 0.52;
-      const rx = compact ? Math.min(w * 0.36, 180) : Math.min(w * 0.24, 320);
+      const rx = compact ? Math.min(w * 0.36, 180) : Math.min(w * 0.3, 420);
       const ry = rx * 0.34;
       const vis = stageOpacity(p);
       const ell = ellipseRef.current;

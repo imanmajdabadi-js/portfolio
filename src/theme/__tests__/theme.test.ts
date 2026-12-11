@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { cloneSceneTheme, lerp, lerpRgb, lerpSceneThemeInto, sceneThemes } from '../sceneTheme';
-import { contrastRatio, palette, resolveTheme, type Theme, type TokenName } from '../tokens';
+import { contrastRatio, DEFAULT_THEME, palette, type Theme, type TokenName } from '../tokens';
 
 const AA_BODY = 4.5;
 const AA_LARGE = 3;
@@ -36,18 +36,9 @@ describe('globals.css tokens match palette', () => {
   }
 });
 
-describe('resolveTheme', () => {
-  it('explicit choice wins over OS', () => {
-    expect(resolveTheme('dark', true)).toBe('dark');
-    expect(resolveTheme('light', false)).toBe('light');
-  });
-  it('falls back to OS preference', () => {
-    expect(resolveTheme(null, true)).toBe('light');
-    expect(resolveTheme(null, false)).toBe('dark');
-  });
-  it('defaults to dark; ignores invalid stored values', () => {
-    expect(resolveTheme(null, undefined)).toBe('dark');
-    expect(resolveTheme('purple', null)).toBe('dark');
+describe('theme default', () => {
+  it('starts in dark mode', () => {
+    expect(DEFAULT_THEME).toBe('dark');
   });
 });
 

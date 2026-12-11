@@ -51,6 +51,15 @@ export function activeChapterAt(
 
 let lenisInstance: Lenis | null = null;
 let refreshFn: (() => void) | null = null;
+const READABLE_ENTRY_OFFSETS: Partial<Record<ChapterId, number>> = {
+  'law-to-logic': 0.25,
+  bootcamp: 0.2,
+  orbit: 0.2,
+};
+
+export function chapterEntryOffset(id: ChapterId): number {
+  return READABLE_ENTRY_OFFSETS[id] ?? 0;
+}
 
 export function setLenis(l: Lenis | null) {
   lenisInstance = l;
@@ -106,7 +115,7 @@ export function scrollToChapter(
 ): void {
   const el = sectionFor(id);
   if (!el) return;
-  scrollToY(targetY(el, opts.offset ?? 0), { duration: opts.duration });
+  scrollToY(targetY(el, opts.offset ?? chapterEntryOffset(id)), { duration: opts.duration });
   focusHeading(el);
 }
 
@@ -117,7 +126,7 @@ export function scrollToProgress(p: number, opts: { duration?: number } = {}): v
 }
 
 /** Instant jump to a chapter (used for hash deep links). */
-export function jumpToChapter(id: ChapterId, offset = 0) {
+export function jumpToChapter(id: ChapterId, offset = chapterEntryOffset(id)) {
   const el = sectionFor(id);
   if (!el) return;
   scrollToY(targetY(el, offset), { immediate: true });

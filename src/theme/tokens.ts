@@ -1,6 +1,5 @@
 export type Theme = 'dark' | 'light';
 
-export const THEME_STORAGE_KEY = 'theme';
 export const DEFAULT_THEME: Theme = 'dark';
 
 /** Foundations §6.1. Mirrors the CSS variables in globals.css (kept in sync by the contrast test). */
@@ -35,14 +34,6 @@ export type TokenName = keyof (typeof palette)['dark'];
 
 export function isTheme(value: unknown): value is Theme {
   return value === 'dark' || value === 'light';
-}
-
-/** Explicit stored choice > OS preference > dark (brand is dark-first). */
-export function resolveTheme(stored: unknown, prefersLight: boolean | null | undefined): Theme {
-  if (isTheme(stored)) return stored;
-  if (prefersLight === true) return 'light';
-  if (prefersLight === false) return 'dark';
-  return DEFAULT_THEME;
 }
 
 function channel(v: number): number {

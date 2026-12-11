@@ -18,6 +18,22 @@ async function scrollToChapterFraction(
 }
 
 for (const locale of ['en', 'fa'] as const) {
+  test(`header navigation lands on readable text in chapters 04 and 05 (${locale})`, async ({
+    page,
+  }) => {
+    await page.goto(`/${locale}`);
+
+    const lawLink = locale === 'en' ? 'From Law to Code' : 'از حقوق تا کد';
+    await page.getByRole('link', { name: lawLink, exact: true }).click();
+    await expect(page.locator('#law-to-logic p').nth(1)).toHaveCSS('opacity', '1');
+
+    const bootcampLink = locale === 'en' ? 'Bootcamp' : 'بوت‌کمپ';
+    await page.getByRole('link', { name: bootcampLink, exact: true }).click();
+    const bootcampStage = page.locator('#bootcamp > .sticky').first();
+    await expect(bootcampStage).toHaveCSS('display', 'flex');
+    await expect(bootcampStage.locator('.relative > div').first()).toHaveCSS('opacity', '1');
+  });
+
   test(`04: "Frontend Developer" is DOM text at the end of the chapter (${locale})`, async ({
     page,
   }) => {
