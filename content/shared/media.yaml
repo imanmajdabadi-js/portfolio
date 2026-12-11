@@ -91,11 +91,10 @@
   kind: screenshot
   todo: 'TODO: supply legal-office-2.avif (16:10, >= 1920px wide)'
 - id: idicorp-1
-  src: /images/placeholders/idicorp-1.svg
-  width: 1920
-  height: 1200
+  src: /images/projects/idicorp-1.png
+  width: 1227
+  height: 787
   kind: screenshot
-  todo: 'TODO: supply idicorp-1.avif (16:10, >= 1920px wide)'
 - id: idicorp-2
   src: /images/placeholders/idicorp-2.svg
   width: 1920

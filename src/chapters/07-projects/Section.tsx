@@ -28,14 +28,9 @@ export async function Section({ title, hideTitle = false }: ChapterSectionProps)
       <ProjectsView
         projects={projects}
         media={media}
-        heading={
-          <h2
-            id={headingId}
-            className={hideTitle ? 'sr-only' : 'font-display text-4xl break-words md:text-5xl'}
-          >
-            {title}
-          </h2>
-        }
+        headingId={headingId}
+        title={title}
+        hideTitle={hideTitle}
       />
     </section>
   );

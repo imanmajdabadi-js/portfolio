@@ -16,8 +16,9 @@ vi.mock('three/addons/loaders/KTX2Loader.js', () => ({
     dispose() {}
   },
 }));
-vi.mock('three', async (orig) => ({
-  ...(await orig<typeof import('three')>()),
+vi.mock('@react-three/fiber', () => ({ useThree: vi.fn() }));
+vi.mock('three', () => ({
+  SRGBColorSpace: 'srgb',
   TextureLoader: class {
     loadAsync = textureLoad;
   },

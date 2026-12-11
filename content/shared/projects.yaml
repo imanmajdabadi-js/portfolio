@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../.schema/shared-projects.json
 - id: legal-office
   order: 1
-  year: '2022'
+  year: '2026'
   tech: ['React', 'TypeScript', 'Redux Toolkit', 'Tailwind CSS', 'Vite']
   screenshots: [legal-office-1, legal-office-2]
   demoUrl: null
@@ -9,15 +9,15 @@
   featured: true
 - id: idicorp
   order: 2
-  year: '2023'
+  year: '2026'
   tech: ['Next.js', 'React', 'TypeScript', 'Redux Toolkit', 'Tailwind CSS']
   screenshots: [idicorp-1, idicorp-2]
-  demoUrl: null
+  demoUrl: 'https://idicrop-challenge.vercel.app/'
   repoUrl: null
   featured: true
 - id: peygirino
   order: 3
-  year: '2023'
+  year: '2026'
   tech: ['Next.js', 'React', 'TypeScript', 'Redux Toolkit', 'RTK Query', 'i18n']
   screenshots: [peygirino-1, peygirino-2]
   demoUrl: null
@@ -25,7 +25,7 @@
   featured: true
 - id: rooz-todo
   order: 4
-  year: '2024'
+  year: '2026'
   tech: ['React', 'TypeScript', 'Vite', 'Zustand', 'IndexedDB', 'PWA']
   screenshots: [rooz-todo-1, rooz-todo-2]
   demoUrl: null
@@ -33,7 +33,7 @@
   featured: false
 - id: sticky-note
   order: 5
-  year: '2024'
+  year: '2026'
   tech: ['React', 'TypeScript', 'Vite', 'Canvas API', 'Framer Motion', 'Zustand']
   screenshots: [sticky-note-1, sticky-note-2]
   demoUrl: null

@@ -53,7 +53,6 @@ const nextConfig: NextConfig = {
     const immutable = [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }];
     return [
       ...(isProd ? [{ source: '/:path*', headers: securityHeaders }] : []),
-      { source: '/_next/static/:path*', headers: immutable },
       { source: '/models/:path*', headers: immutable },
       { source: '/textures/:path*', headers: immutable },
       { source: '/draco/:path*', headers: immutable },

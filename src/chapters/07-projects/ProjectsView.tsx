@@ -8,7 +8,6 @@ import {
   useRef,
   useState,
   useSyncExternalStore,
-  type ReactNode,
 } from 'react';
 import { Dialog } from '@/components/Dialog';
 import { SmartImage, toMediaMap } from '@/components/SmartImage';
@@ -142,8 +141,9 @@ function ProjectArticle({
 interface Props {
   projects: Project[];
   media: MediaAsset[];
-  /** Server-rendered `<h2>`. */
-  heading: ReactNode;
+  headingId: string;
+  title: string;
+  hideTitle: boolean;
 }
 
 /**
@@ -155,7 +155,7 @@ interface Props {
  * the same `openProject` handler (see SceneExtras). Low tier / no WebGL: the same articles render
  * as a vertical 2.5D stack of cards. Without JS they are plain inline articles with full details.
  */
-export function ProjectsView({ projects, media, heading }: Props) {
+export function ProjectsView({ projects, media, headingId, title, hideTitle }: Props) {
   const t = useTranslations('projects');
   const hydrated = useHydrated();
   const tier = useTier();
@@ -310,7 +310,12 @@ export function ProjectsView({ projects, media, heading }: Props) {
             : 'px-6 py-24 md:px-12'
         }
       >
-        {heading}
+        <h2
+          id={headingId}
+          className={hideTitle ? 'sr-only' : 'font-display text-4xl break-words md:text-5xl'}
+        >
+          {title}
+        </h2>
         {use3d ? (
           <ol
             aria-label={t('listLabel')}
