@@ -19,6 +19,7 @@ import { useDirection } from '@/lib/rtl';
 import { registerFocusPose } from '@/scene/timeline';
 import { definition } from './definition';
 import { ProjectBody, TechTags } from './ProjectBody';
+import { ScalesModel } from './ScalesModel';
 import {
   activeIndex,
   focusPoseFor,
@@ -133,6 +134,7 @@ function ProjectArticle({
           </span>
         </button>
       </div>
+      {index === 0 && <ScalesModel label="در حال تکمیل" />}
       {!hydrated && <ProjectBody project={project} media={mediaMap} inline />}
     </article>
   );
