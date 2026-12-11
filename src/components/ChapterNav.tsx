@@ -9,6 +9,10 @@ import { CHAPTER_IDS, type ChapterId } from '@/experience/store';
 
 export type ChapterTitles = Record<ChapterId, string>;
 
+/** Chapters kept in the page but intentionally left out of the header navigation. */
+const HIDDEN_NAV_IDS: readonly ChapterId[] = ['hero', 'transformation'];
+const NAV_IDS = CHAPTER_IDS.filter((id) => !HIDDEN_NAV_IDS.includes(id));
+
 function ChapterLink({
   id,
   title,
@@ -51,7 +55,7 @@ export function ChapterNav({ titles }: { titles: ChapterTitles }) {
   return (
     <nav aria-label={t('label')} className="flex items-center">
       <ul className="hidden items-center gap-3 text-xs lg:flex xl:gap-4">
-        {CHAPTER_IDS.map((id) => (
+        {NAV_IDS.map((id) => (
           <li key={id}>
             <ChapterLink id={id} title={titles[id]} />
           </li>
@@ -68,7 +72,7 @@ export function ChapterNav({ titles }: { titles: ChapterTitles }) {
       </button>
       <Dialog open={open} onClose={() => setOpen(false)} title={t('chapters')}>
         <ol className="flex flex-col gap-1">
-          {CHAPTER_IDS.map((id) => (
+          {NAV_IDS.map((id) => (
             <li key={id}>
               <ChapterLink
                 id={id}
