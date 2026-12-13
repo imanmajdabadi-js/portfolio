@@ -175,7 +175,7 @@ async function HumanContent(props: ChapterSectionProps) {
               <div className={styles.signatureWrapper} aria-hidden="true">
                 <SignatureWrapper />
                 <p className={styles.signatureLabel}>
-                  {locale === 'fa' ? 'ایمان مجدآبادی' : 'Iman Majdabadi'}
+                  {locale === 'fa' ? 'ایمان فرهانی' : 'Iman Farahani'}
                 </p>
               </div>
             </div>

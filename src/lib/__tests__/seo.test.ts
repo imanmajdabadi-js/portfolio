@@ -3,7 +3,7 @@ import type { Biography, ExperienceEntry, Project, Site } from '@/content/types'
 import { buildJsonLd, buildMetadata, languageAlternates, real } from '../seo';
 
 const site = {
-  name: 'Iman Majdabadi',
+  name: 'Iman Farahani',
   roles: ['Frontend Developer'],
   meta: { title: 'T', description: 'D' },
   social: { linkedin: 'https://linkedin.com/in/x', github: null },

@@ -16,7 +16,7 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-/** "Iman Majdabadi" → "IM". */
+/** "Iman Farahani" → "IM". */
 function monogramOf(name: string): string {
   return name
     .split(/\s+/)

@@ -8,8 +8,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...Object.fromEntries(locales.map((l) => [l, `${base}/${l}`])),
     'x-default': `${base}/en`,
   };
+  const lastModified = new Date();
   return locales.map((l) => ({
     url: `${base}/${l}`,
+    lastModified,
     changeFrequency: 'monthly',
     priority: 1,
     alternates: { languages },

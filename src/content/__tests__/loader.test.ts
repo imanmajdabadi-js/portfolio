@@ -11,8 +11,8 @@ describe('loader', () => {
   it('loads and merges the valid fixture for both locales', async () => {
     const en = await loadLocale('en', VALID_FIXTURE);
     const fa = await loadLocale('fa', VALID_FIXTURE);
-    expect(en.site.name).toBe('Iman Majdabadi');
-    expect(fa.site.name).toBe('ایمان مجدآبادی');
+    expect(en.site.name).toBe('Iman Farahani');
+    expect(fa.site.name).toBe('ایمان فرهانی');
     expect(en.site.email).toMatch(/^TODO:/);
     // shared + locale fields are merged by id
     expect(en.projects[0]).toMatchObject({

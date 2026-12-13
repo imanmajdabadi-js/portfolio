@@ -1,23 +1,23 @@
 # yaml-language-server: $schema=../.schema/locale-media.json
 # Alt text for every image id in shared/media.yaml.
 portrait:
-  alt: 'Iman Majdabadi professional portrait'
+  alt: 'Iman Farahani professional portrait'
 og-image:
-  alt: 'Iman Majdabadi portfolio — Frontend Developer / Creative Engineer'
+  alt: 'Iman Farahani portfolio — Frontend Developer / Creative Engineer'
 bootcamp-photo:
   alt: 'Seyyed Khandan Technical Complex bootcamp group photo'
 human-1:
-  alt: 'Iman Majdabadi, professional headshot'
+  alt: 'Iman Farahani, professional headshot'
 human-2:
-  alt: 'Iman Majdabadi, working at desk'
+  alt: 'Iman Farahani, working at desk'
 human-3:
-  alt: 'Iman Majdabadi, casual portrait'
+  alt: 'Iman Farahani, casual portrait'
 beyond-portrait:
-  alt: 'Iman Majdabadi portrait, thoughtful expression'
+  alt: 'Iman Farahani portrait, thoughtful expression'
 beyond-candid-1:
-  alt: 'Iman Majdabadi in a candid moment, working'
+  alt: 'Iman Farahani in a candid moment, working'
 beyond-candid-2:
-  alt: 'Iman Majdabadi, relaxed and natural'
+  alt: 'Iman Farahani, relaxed and natural'
 logo-bamdad:
   alt: Danesh va Fanavari Bamdad logo
 logo-golrang:

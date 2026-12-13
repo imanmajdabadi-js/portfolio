@@ -13,7 +13,7 @@ import { locales } from '@/i18n/config';
 const OG_LOCALE: Record<Locale, string> = { en: 'en_US', fa: 'fa_IR' };
 
 export function getSiteUrl(): string {
-  return (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/+$/, '');
+  return (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.imanfarahani.com').replace(/\/+$/, '');
 }
 
 /** Returns the value unless it is a `TODO:` placeholder / empty. */
@@ -80,6 +80,8 @@ export function buildJsonLd({ locale, site, biography, experience, projects }: J
     name: real(site.name),
     jobTitle: real(site.roles[0]),
     url: `${base}/${locale}`,
+    alternateName: ['Iman Majdabadi', 'ایمان مجدآبادی'],
+    knowsAbout: ['React', 'Next.js', 'TypeScript', 'Frontend Architecture', 'Web Accessibility'],
     sameAs: sameAs.length ? sameAs : undefined,
     alumniOf: institution ? { '@type': 'EducationalOrganization', name: institution } : undefined,
     worksFor:
