@@ -85,10 +85,6 @@ function ProjectArticle({
   const headingId = `project-${project.id}-title`;
   const rail = variant === 'rail';
   const firstShot = project.screenshots.find((id) => mediaMap[id]);
-  const firstAsset = firstShot ? mediaMap[firstShot] : undefined;
-  // Portrait shots (poster art) would make the card far taller than the others:
-  // pin them to the standard 8:5 box so every card stays the same height.
-  const firstTall = firstAsset ? firstAsset.width / firstAsset.height < 1.6 : false;
   // Inactive rail rows collapse to the name; their text stays in the DOM for assistive tech.
   const quiet = rail && !active;
   return (
@@ -108,11 +104,7 @@ function ProjectArticle({
           mediaId={firstShot}
           media={mediaMap}
           sizes="(min-width: 768px) 40rem, 90vw"
-          className={
-            firstTall
-              ? 'border-line aspect-[8/5] w-full rounded-lg border object-contain'
-              : 'border-line h-auto w-full rounded-lg border'
-          }
+          className="border-line h-auto w-full rounded-lg border"
         />
       )}
       <h3

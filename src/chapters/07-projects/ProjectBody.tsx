@@ -24,13 +24,6 @@ function Gallery({
   const start = useRef<number | null>(null);
   const shots = project.screenshots.filter((id) => media[id]);
   const total = shots.length;
-  // Portrait shots get the standard 8:5 box (whole image visible); landscape shots keep natural height.
-  const shotClass = (id: string) => {
-    const asset = media[id];
-    return asset && asset.width / asset.height < 1.6
-      ? 'border-line aspect-[8/5] w-full rounded-lg border object-contain'
-      : 'border-line h-auto w-full rounded-lg border';
-  };
   if (total === 0) return null;
 
   if (showAll) {
@@ -42,7 +35,7 @@ function Gallery({
             mediaId={id}
             media={media}
             sizes="(min-width: 768px) 50vw, 100vw"
-            className={shotClass(id)}
+            className="border-line h-auto w-full rounded-lg border"
           />
         ))}
       </div>
@@ -84,7 +77,7 @@ function Gallery({
           mediaId={shots[index]!}
           media={media}
           sizes="(min-width: 768px) 60vw, 100vw"
-          className={shotClass(shots[index]!)}
+          className="border-line h-auto w-full rounded-lg border"
         />
       </div>
       {total > 1 && (
