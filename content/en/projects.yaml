@@ -12,15 +12,16 @@ legal-office:
     - 'Optimistic updates so the UI responds without waiting for the server'
 idicorp:
   name: IDICorp
-  tagline: "Internal tooling and client-facing portal for an industrial conglomerate."
-  problem: "Operations ran across legacy systems, Excel sheets, and manual follow-ups. Finance, procurement, and project teams worked in separate silos, and reporting meant exporting and reconciling spreadsheets by hand."
-  solution: "A unified portal replacing three legacy applications, with modules for procurement, project tracking, financial reporting, and vendor management — each with role-based dashboards."
-  role: "Frontend Developer — Led the migration from AngularJS to React/Next.js, designed the new component architecture, and set the front-end standards the team adopted."
+  tagline: 'A service console with React and TypeScript for managing tasks and testing real-time and streaming endpoints.'
+  problem: 'Built as a front-end challenge, focused on a clean state structure, reliable error handling, and a clean, accessible UI.'
+  solution: 'Each feature has its own API, types, and slice, so modules stay independent and testable. Async requests use createAsyncThunk with request IDs, so late responses cannot overwrite newer state.'
+  role: 'TODO: exact role in the project not specified.'
   architecture:
-    - 'Next.js App Router with Server Components for initial loads'
-    - 'Modular monorepo (Turborepo) shared across internal tools'
-    - 'OpenAPI-generated types for end-to-end type safety'
-    - 'Progressive migration strategy: page-by-page replacement'
+    - 'Secure login with server-side CAPTCHA and a salted login request. The access token is stored and cleared on logout.'
+    - 'Task workspace with smart search (debounce), status filtering, create/edit/delete dialogs, validation, and stale-response protection so an old response never replaces a newer one.'
+    - 'Real-time spaces: a WebSocket calculator, text Echo tests, and streaming Echo. Background module activity is shown in the navigation bar.'
+    - 'Reliability: each module sits in its own Error Boundary, so one failing section cannot take down the whole console. Modules load lazily and stay mounted after the first visit, preserving their state.'
+    - 'Design system: a custom MUI theme with a turquoise and copper palette, consistent radii, a clear focus ring, and prefers-reduced-motion support.'
 peygirino:
   name: Peygirino Client Dashboard
   tagline: 'Peygirino is a Persian dashboard for managing customer follow-ups in service businesses.'
