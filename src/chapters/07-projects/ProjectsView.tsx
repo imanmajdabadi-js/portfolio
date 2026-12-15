@@ -122,19 +122,22 @@ function ProjectArticle({
           quiet ? 'sr-only group-focus-within:not-sr-only group-hover:not-sr-only' : undefined
         }
       >
-        <button
-          type="button"
-          ref={(el) => register(project.id, el)}
-          onClick={() => onOpen(project.id)}
-          className="border-accent text-accent mt-1 min-h-11 rounded-full border px-4 py-2"
-        >
-          {t('viewProject')}
-          <span className="sr-only">
-            : <bdi>{project.name}</bdi>
-          </span>
-        </button>
+        {project.inProgress ? (
+          <ScalesModel label={t('inProgress')} />
+        ) : (
+          <button
+            type="button"
+            ref={(el) => register(project.id, el)}
+            onClick={() => onOpen(project.id)}
+            className="border-accent text-accent mt-1 min-h-11 cursor-pointer rounded-full border px-4 py-2"
+          >
+            {t('viewProject')}
+            <span className="sr-only">
+              : <bdi>{project.name}</bdi>
+            </span>
+          </button>
+        )}
       </div>
-      {index === 0 && <ScalesModel label="در حال تکمیل" />}
       {!hydrated && <ProjectBody project={project} media={mediaMap} inline />}
     </article>
   );
@@ -192,13 +195,15 @@ export function ProjectsView({ projects, media, headingId, title, hideTitle }: P
 
   const open = useCallback(
     (id: string) => {
+      // Projects still in progress expose no view action (DOM, 3D panel or deep link).
+      if (projects.find((p) => p.id === id)?.inProgress) return;
       // Focus the project's button first so the dialog returns focus to it (Safari does not
       // focus buttons on click, and 3D clicks have no focusable trigger).
       const btn = buttons.current.get(id);
       if (btn && document.activeElement !== btn) btn.focus({ preventScroll: true });
       show(id);
     },
-    [show],
+    [show, projects],
   );
   const close = useCallback(() => {
     if (currentRef.current !== null) show(null);
@@ -226,7 +231,7 @@ export function ProjectsView({ projects, media, headingId, title, hideTitle }: P
   // Deep link: ?project=<id> opens on load.
   useEffect(() => {
     const id = parseProjectParam(window.location.search, ids);
-    if (!id) return;
+    if (!id || projects.find((p) => p.id === id)?.inProgress) return;
     // Land on the project's own slot so the panel is in its active state behind the dialog.
     const section = document.getElementById('projects');
     if (section) {

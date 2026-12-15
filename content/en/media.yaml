@@ -4,8 +4,10 @@ portrait:
   alt: 'Iman Farahani professional portrait'
 og-image:
   alt: 'Iman Farahani portfolio — Frontend Developer / Creative Engineer'
-bootcamp-photo:
-  alt: 'Seyyed Khandan Technical Complex bootcamp group photo'
+certificate-seyyed-khandan:
+  alt: 'Web Design certificate from Seyyed Khandan Technical Complex, Tehran Institute of Technology'
+certificate-bamdad:
+  alt: 'Front-end bootcamp certificate from Bamdad Knowledge & Technology'
 human-1:
   alt: 'Iman Farahani, professional headshot'
 human-2:
@@ -39,9 +41,9 @@ peygirino-1:
 peygirino-2:
   alt: 'Peygirino agent panel — manual booking workflow with passenger management'
 rooz-todo-1:
-  alt: 'Rooz Persian ToDo — task list with Persian calendar date picker and nested tasks'
+  alt: 'Rooz task list shown on a desktop monitor and tablet'
 rooz-todo-2:
-  alt: 'Rooz Persian ToDo — tag filtering and keyboard shortcuts overlay'
+  alt: 'Rooz task list and calendar shown on a laptop and phone'
 sticky-note-1:
   alt: 'Advanced Sticky Note — infinite canvas with colored notes and connectors'
 sticky-note-2:

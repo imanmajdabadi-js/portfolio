@@ -190,12 +190,9 @@ export function ProjectBody({
           ))}
         </ul>
       </div>
-      {(project.demoUrl || project.repoUrl) && (
+      {project.demoUrl && !project.inProgress && (
         <div className="flex flex-wrap gap-3">
-          {project.demoUrl && <ExternalLink href={project.demoUrl} label={t('common.liveDemo')} />}
-          {project.repoUrl && (
-            <ExternalLink href={project.repoUrl} label={t('common.repository')} />
-          )}
+          <ExternalLink href={project.demoUrl} label={t('common.liveDemo')} />
         </div>
       )}
     </div>

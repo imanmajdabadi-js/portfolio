@@ -29,6 +29,7 @@ common:
   present: اکنون
   viewProject: مشاهدهٔ پروژه
   liveDemo: دمو زنده
+  inProgress: در حال تکمیل
   repository: مخزن کد
   close: بستن
   next: بعدی

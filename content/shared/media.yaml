@@ -12,12 +12,16 @@
   height: 630
   kind: og
   todo: 'TODO: supply og-image.png (1200x630)'
-- id: bootcamp-photo
-  src: /images/placeholders/bootcamp-photo.svg
-  width: 1600
-  height: 1067
+- id: certificate-seyyed-khandan
+  src: /images/certificates/seydkhandan.jpg
+  width: 1280
+  height: 887
   kind: photo
-  todo: 'TODO: supply bootcamp.avif (>= 1600px, optional)'
+- id: certificate-bamdad
+  src: /images/certificates/bamdad.jpeg
+  width: 1173
+  height: 832
+  kind: photo
 - id: human-1
   src: /images/placeholders/human-1.svg
   width: 2400
@@ -109,17 +113,15 @@
   height: 1200
   kind: screenshot
 - id: rooz-todo-1
-  src: /images/placeholders/rooz-todo-1.svg
-  width: 1920
-  height: 1200
+  src: /images/projects/rooz-1.jpeg
+  width: 1344
+  height: 756
   kind: screenshot
-  todo: 'TODO: supply rooz-todo-1.avif (16:10, >= 1920px wide)'
 - id: rooz-todo-2
-  src: /images/placeholders/rooz-todo-2.svg
-  width: 1920
-  height: 1200
+  src: /images/projects/rooz-2.jpeg
+  width: 1344
+  height: 756
   kind: screenshot
-  todo: 'TODO: supply rooz-todo-2.avif (16:10, >= 1920px wide)'
 - id: sticky-note-1
   src: /images/projects/sticky-note-1.jpg
   width: 1920

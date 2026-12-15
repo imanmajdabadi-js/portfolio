@@ -28,6 +28,7 @@ common:
   present: Present
   viewProject: View project
   liveDemo: Live demo
+  inProgress: In progress
   repository: Repository
   close: Close
   next: Next

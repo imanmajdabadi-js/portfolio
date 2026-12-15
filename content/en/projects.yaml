@@ -2,20 +2,20 @@
 legal-office:
   name: Legal Office Management System
   tagline: 'A comprehensive platform for law firms to manage cases, clients, and documents.'
-  problem: 'Law firms were drowning in paperwork — physical files, scattered spreadsheets, and no central view of case progress. Junior associates wasted hours finding documents; partners had no real-time visibility into workload or deadlines.'
-  solution: 'Built a web application that centralizes case management, document storage, and team collaboration. Features include case timelines, document versioning, deadline tracking with automated reminders, and role-based access control. The system reduced document retrieval time from minutes to seconds and gave partners a live dashboard of firm-wide workload.'
-  role: 'Frontend Developer — Owned the client-side architecture, component library, and state management. Collaborated closely with backend on API design and real-time sync.'
+  problem: 'Law firms still ran on physical files, scattered spreadsheets, and no central view of case progress. Tracking a document or a deadline meant asking around.'
+  solution: 'A web app that brings cases, documents, and deadlines into one place: case timelines, document versioning, deadline reminders, and role-based access.'
+  role: 'Frontend Developer — Client-side architecture, component library, and state management. Worked with the backend on API design and real-time sync.'
   architecture:
     - 'Feature-based folder structure with clear domain boundaries'
     - 'Redux Toolkit for global state, React Query for server state'
     - 'Component library with Storybook for design system consistency'
-    - 'Optimistic updates for instant perceived performance'
+    - 'Optimistic updates so the UI responds without waiting for the server'
 idicorp:
   name: IDICorp
   tagline: "Internal tooling and client-facing portal for an industrial conglomerate."
-  problem: "IDICorp's operations ran on a patchwork of legacy systems, Excel sheets, and manual processes. Data silos meant finance, procurement, and project teams couldn't share information without export/import cycles. Reporting took days, not minutes."
-  solution: "Developed a unified portal replacing three legacy apps. Modules for procurement workflows, project tracking, financial reporting, and vendor management — all with role-based dashboards. Real-time data replaced weekly spreadsheets; approval chains that took days now resolve in hours."
-  role: "Frontend Developer — Led the migration from legacy AngularJS to React/Next.js. Designed the new component architecture and established frontend standards adopted across the team."
+  problem: "Operations ran across legacy systems, Excel sheets, and manual follow-ups. Finance, procurement, and project teams worked in separate silos, and reporting meant exporting and reconciling spreadsheets by hand."
+  solution: "A unified portal replacing three legacy applications, with modules for procurement, project tracking, financial reporting, and vendor management — each with role-based dashboards."
+  role: "Frontend Developer — Led the migration from AngularJS to React/Next.js, designed the new component architecture, and set the front-end standards the team adopted."
   architecture:
     - 'Next.js App Router with Server Components for initial loads'
     - 'Modular monorepo (Turborepo) shared across internal tools'
@@ -24,8 +24,8 @@ idicorp:
 peygirino:
   name: Peygirino Client Dashboard
   tagline: 'Flight and tour booking platform with user, admin, and agent panels.'
-  problem: 'The existing booking flow was a single monolith — slow, hard to maintain, and impossible to localize. Agents needed a separate workflow; admins needed deep analytics; travelers needed a fast, RTL-aware experience in Persian, English, and Arabic.'
-  solution: 'Architected and built three independent Next.js applications sharing a core UI library: a traveler-facing booking app, an agent panel for manual bookings, and an admin dashboard for operations. Full i18n with RTL/LTR support, multi-step booking flows with optimistic UI, and real-time seat/inventory sync.'
+  problem: 'The booking platform was a single monolith: slow to change, hard to maintain, and not built for multiple languages. Agents needed their own workflow, admins needed operational visibility, and travelers needed a fast experience in Persian, English, and Arabic.'
+  solution: 'Three Next.js applications — traveler booking, agent panel, and admin dashboard — sharing one core UI library. Full i18n with RTL/LTR support, multi-step booking flows, and real-time seat and inventory sync.'
   role: 'Lead Frontend Developer — Designed the front-end architecture, established Redux Toolkit state patterns, and owned the shared component library. Worked under CTO oversight on technical execution decisions.'
   architecture:
     - 'Three apps (user/admin/agent) in a Turborepo monorepo'
@@ -36,7 +36,7 @@ rooz-todo:
   name: Rooz Persian ToDo
   tagline: 'A privacy-first, offline-capable Persian task manager built as a PWA.'
   problem: "Most to-do apps either ignore Persian/RTL, require accounts, or don't work offline. I wanted a task manager that respects the language, works without internet, and keeps data on the device — no cloud, no tracking."
-  solution: 'A React PWA with full Persian support, RTL layout, and IndexedDB for local-first persistence. Features: nested tasks, due dates with Persian calendar, tags, keyboard shortcuts, and installable on mobile/desktop. Zero backend — data never leaves the browser unless the user exports it.'
+  solution: 'A React PWA with full Persian support, RTL layout, and IndexedDB for local-first persistence. Features: nested tasks, due dates with Persian calendar, tags, keyboard shortcuts, and installable on mobile/desktop. No backend — data stays in the browser unless the user explicitly exports it.'
   role: 'Solo Developer — End-to-end: architecture, UI, state, PWA config, Persian calendar integration, and release automation.'
   architecture:
     - 'Vite + React + TypeScript with PWA plugin (Workbox)'
@@ -47,7 +47,7 @@ sticky-note:
   name: Advanced Sticky Note
   tagline: 'A canvas-based spatial note-taking tool — think Miro meets sticky notes.'
   problem: 'Linear note apps force hierarchy where none exists. Sometimes you just need to scatter thoughts on a canvas, group them visually, and connect ideas spatially — like a whiteboard that never runs out of space.'
-  solution: 'An infinite canvas with draggable, resizable sticky notes. Features: rich text, color coding, connectors between notes, zoom/pan, multi-select, and keyboard-driven workflows. Built for mouse, touch, and keyboard equally. Exports to JSON or image.'
+  solution: 'An infinite canvas with draggable, resizable sticky notes: rich text, color coding, connectors between notes, zoom and pan, multi-select, and keyboard workflows. Works with mouse, touch, and keyboard alike, and exports to JSON or image.'
   role: 'Solo Developer — Canvas rendering, interaction logic, spatial data model, and polished interactions (springs, snap-to-grid, multi-touch).'
   architecture:
     - 'HTML Canvas for performant rendering of hundreds of notes'

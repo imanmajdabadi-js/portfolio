@@ -35,7 +35,7 @@ export async function Section({ title, hideTitle = false }: ChapterSectionProps)
               <SmartImage
                 mediaId={bc.photoId}
                 media={toMediaMap(media)}
-                sizes="(min-width: 768px) 208px, 176px"
+                sizes="(min-width: 768px) 288px, 224px"
                 className="h-auto w-full"
               />
             ) : null
