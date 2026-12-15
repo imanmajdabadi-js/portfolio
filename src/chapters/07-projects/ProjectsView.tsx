@@ -96,7 +96,7 @@ function ProjectArticle({
       className={
         rail
           ? 'group border-line data-[active=true]:border-accent border-s-2 ps-4 transition-colors'
-          : 'bg-surface/85 border-line grid gap-3 rounded-2xl border p-4 shadow-lg backdrop-blur [transform-style:preserve-3d] md:p-6'
+          : 'bg-surface/85 border-line relative grid gap-3 rounded-2xl border p-4 shadow-lg backdrop-blur md:p-6'
       }
     >
       {!rail && firstShot && (
@@ -277,6 +277,10 @@ export function ProjectsView({ projects, media, headingId, title, hideTitle }: P
         const offset = (r.top + r.height / 2 - vh / 2) / vh;
         const tr = stackTransform(offset, Number(el.dataset.stackIndex), sign);
         el.style.transform = `translate3d(${tr.tx}px, 0, ${tr.tz}px) rotateY(${tr.rotY}deg) scale(${tr.scale})`;
+        // The centred card must paint (and hit-test) above its transformed neighbours:
+        // sibling transforms overlap slightly, and DOM order alone would let the next
+        // card cover the active card's button.
+        el.style.zIndex = String(100 - Math.round(Math.abs(offset) * 100));
       }
     };
     update();
@@ -285,7 +289,10 @@ export function ProjectsView({ projects, media, headingId, title, hideTitle }: P
     return () => {
       unsub();
       window.removeEventListener('resize', update);
-      for (const el of cards) el.style.transform = '';
+      for (const el of cards) {
+        el.style.transform = '';
+        el.style.zIndex = '';
+      }
     };
   }, [variant, reducedMotion, sign, projects]);
 
@@ -296,8 +303,11 @@ export function ProjectsView({ projects, media, headingId, title, hideTitle }: P
     if (next) show(next.id);
   };
 
+  // Stack cards get perspective per-<li>, not on the shared container: a single
+  // perspective-origin far from a rotated card pulls it toward the container centre
+  // and breaks hit-testing on it (its button becomes unclickable).
   const articles = projects.map((project, index) => (
-    <li key={project.id}>
+    <li key={project.id} className={variant === 'stack' ? '[perspective:900px]' : undefined}>
       <ProjectArticle
         project={project}
         index={index}
@@ -338,7 +348,7 @@ export function ProjectsView({ projects, media, headingId, title, hideTitle }: P
             {articles}
           </ol>
         ) : (
-          <div ref={stackRef} className="mt-8 [perspective:900px]">
+          <div ref={stackRef} className="mt-8">
             <ol
               aria-label={t('listLabel')}
               data-ready={hydrated}
