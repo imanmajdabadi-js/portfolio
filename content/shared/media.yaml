@@ -123,12 +123,12 @@
   height: 756
   kind: screenshot
 - id: sticky-note-1
-  src: /images/projects/sticky-note-new-1.jpeg
+  src: /images/projects/sticky-note.jpeg
   width: 1344
   height: 756
   kind: screenshot
 - id: sticky-note-2
-  src: /images/projects/sticky-note-new-2.jpeg
+  src: /images/projects/sticky-note-2.jpeg
   width: 1344
   height: 756
   kind: screenshot
