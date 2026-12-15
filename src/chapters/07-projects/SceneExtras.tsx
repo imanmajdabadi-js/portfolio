@@ -41,13 +41,24 @@ function loadPanelTexture(src: string): Promise<Texture> {
     img.onload = () => {
       const nw = img.naturalWidth || TEXTURE_MAX_W;
       const nh = img.naturalHeight || (TEXTURE_MAX_W * PANEL_H) / PANEL_W;
-      const w = Math.min(TEXTURE_MAX_W, nw);
+      // Portrait shots (poster art) would stretch across the landscape panel: centre-crop
+      // them to the panel aspect. Landscape shots are left exactly as they were.
+      const panelAspect = PANEL_W / PANEL_H;
+      const sx = 0;
+      let sy = 0;
+      const sw = nw;
+      let sh = nh;
+      if (nw / nh < panelAspect) {
+        sh = Math.round(nw / panelAspect);
+        sy = Math.round((nh - sh) / 2);
+      }
+      const w = Math.min(TEXTURE_MAX_W, sw);
       const canvas = document.createElement('canvas');
       canvas.width = w;
-      canvas.height = Math.max(1, Math.round((w * nh) / nw));
+      canvas.height = Math.max(1, Math.round((w * sh) / sw));
       const ctx = canvas.getContext('2d');
       if (!ctx) return reject(new Error('2d context unavailable'));
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
       const tex = new CanvasTexture(canvas);
       tex.anisotropy = 4;
       resolve(tex);
