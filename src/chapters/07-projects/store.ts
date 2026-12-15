@@ -6,6 +6,8 @@ export interface PanelItem {
   name: string;
   /** Path of the first screenshot (loaded downscaled as the panel texture). */
   src: string | null;
+  /** Under-construction projects are visible but never clickable. */
+  inProgress?: boolean;
 }
 
 interface Bridge {

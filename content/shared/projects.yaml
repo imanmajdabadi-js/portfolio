@@ -29,7 +29,7 @@
   year: '2026'
   tech: ['React', 'TypeScript', 'Vite', 'Zustand', 'IndexedDB', 'PWA']
   screenshots: [rooz-todo-1, rooz-todo-2]
-  demoUrl: null
+  demoUrl: 'https://rooz-mocha.vercel.app/'
   repoUrl: 'https://github.com/imanmajdabadi/rooz'
   featured: false
 - id: sticky-note
