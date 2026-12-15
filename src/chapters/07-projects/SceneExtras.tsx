@@ -96,7 +96,7 @@ function Panel({
   useEffect(() => {
     const m = mesh.current;
     if (!m) return;
-    m.userData = { index, hit: false };
+    m.userData = { index, hit: false, act: 0 };
     const set = meshes.current;
     set.add(m);
     return () => {
@@ -174,7 +174,10 @@ function Panel({
       state.focusMix,
     );
     g.visible = t.opacity > 0.01;
-    m.userData.hit = t.opacity > 0.35;
+    // Only the (near-)active panel is clickable: inactive panels stay ghosted at opacity 0.5
+    // and sit closer to the camera, so opacity alone let them steal clicks from the active one.
+    m.userData.act = t.act;
+    m.userData.hit = t.act > 0.5 && !item.inProgress;
     g.position.set(t.x, t.y, t.z);
     g.rotation.set(state.pitch, t.yaw + state.yaw, 0);
     g.scale.setScalar(t.scale);
@@ -250,7 +253,14 @@ export default function SceneExtras() {
       ndc.set((e.clientX / window.innerWidth) * 2 - 1, -((e.clientY / window.innerHeight) * 2 - 1));
       ray.setFromCamera(ndc, camera);
       const candidates = [...meshes.current].filter((m) => m.userData.hit === true);
-      return ray.intersectObjects(candidates, false)[0] ?? null;
+      const hits = ray.intersectObjects(candidates, false);
+      if (!hits.length) return null;
+      // The most-active panel wins, not the nearest: inactive neighbours overlap it in depth.
+      return hits.reduce((best, h) =>
+        ((h.object.userData.act as number) ?? 0) > ((best.object.userData.act as number) ?? 0)
+          ? h
+          : best,
+      hits[0]!);
     };
     const onMove = (e: PointerEvent) => {
       if (e.pointerType === 'touch') return;

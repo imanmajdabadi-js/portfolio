@@ -222,7 +222,12 @@ export function ProjectsView({ projects, media, headingId, title, hideTitle }: P
   useEffect(() => {
     const items: PanelItem[] = projects.map((p) => {
       const shot = p.screenshots.find((id) => mediaMap[id]);
-      return { id: p.id, name: p.name, src: shot ? mediaMap[shot]!.src : null };
+      return {
+        id: p.id,
+        name: p.name,
+        src: shot ? mediaMap[shot]!.src : null,
+        inProgress: p.inProgress ?? false,
+      };
     });
     projectsBridge.setState({ items, open });
     return () => projectsBridge.setState({ items: [], open: () => {} });
