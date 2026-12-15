@@ -119,7 +119,7 @@ function ProjectArticle({
       </div>
       <div
         className={
-          quiet ? 'sr-only group-focus-within:not-sr-only group-hover:not-sr-only' : undefined
+          quiet ? 'sr-only group-focus-within:not-sr-only group-hover:not-sr-only ' : undefined
         }
       >
         {project.inProgress ? (
