@@ -105,7 +105,7 @@ export function BootcampStage({
           {photo ? (
             <div
               ref={photoRef}
-              className="border-line bg-surface w-44 overflow-hidden rounded-md border shadow-lg md:absolute md:-end-2 md:-bottom-10 md:w-52"
+              className="border-line bg-surface w-56 overflow-hidden rounded-md border shadow-lg md:absolute md:-end-2 md:-bottom-10 md:w-72"
               style={{ opacity: 0 }}
             >
               {photo}

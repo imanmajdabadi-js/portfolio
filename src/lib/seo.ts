@@ -100,7 +100,7 @@ export function buildJsonLd({ locale, site, biography, experience, projects }: J
         '@type': 'CreativeWork',
         name: p.name,
         description: real(p.tagline),
-        url: p.demoUrl ?? p.repoUrl ?? undefined,
+        url: p.inProgress ? undefined : (p.demoUrl ?? undefined),
         dateCreated: real(p.year),
         inLanguage: locale,
       }),

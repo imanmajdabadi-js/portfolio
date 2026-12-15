@@ -3,10 +3,10 @@ bootcamps:
   - id: seyyed-khandan
     order: 1
     year: '1398'
-    photoId: bootcamp-photo
+    photoId: certificate-seyyed-khandan
   - id: bamdad
     order: 2
     year: '1402'
-    photoId: bootcamp-photo
+    photoId: certificate-bamdad
 law:
   years: '2011–2017'

@@ -10,6 +10,8 @@ export const projectItemShared = z.strictObject({
   screenshots: z.array(mediaIdSchema),
   demoUrl: urlOrNull,
   repoUrl: urlOrNull,
+  /** True while the project is still being built: no live demo / view action is exposed. */
+  inProgress: z.boolean().optional(),
   featured: z.boolean(),
 });
 export const projectsShared = z.array(projectItemShared);
