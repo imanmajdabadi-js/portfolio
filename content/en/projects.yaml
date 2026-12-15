@@ -26,7 +26,7 @@ peygirino:
   tagline: 'Peygirino is a Persian dashboard for managing customer follow-ups in service businesses.'
   problem: 'The goal is for the status of potential customers, important follow-ups, and sales opportunities to be visible on one simple, understandable page — something that usually gets lost between calls, messages, and scattered notes.'
   solution: 'Developed a dashboard for managing potential customers, tracking interactions, and organizing sales opportunities in service businesses.'
-  role: 'TODO: exact role in the project not specified.'
+  role: 'Developer and project architect — designed the solution with the business need in mind and built it.'
   architecture:
     - 'Implemented the structure for managing and displaying customer information and follow-up status with Zustand'
     - 'Developed the Persian RTL interface with Tailwind CSS and designed a component structure for the different dashboard sections'
