@@ -8,7 +8,7 @@ The code ships with placeholders (foundations §5.4). This list covers everythin
 - Background in **Law & International Law**, moving into software/UI engineering
 - Graduated **1st in class at Bamdad Bootcamp**
 - Companies: **Danesh va Fanavari Bamdad**, **Golpakhsh Aval / Golrang Industrial Group**, **Nami Gasht Iranian**, **Rashin Teb Salamat**
-- Projects: **Legal Office Management System**, **IDICorp**, **Peygirino Client Dashboard**, **Rooz Persian ToDo**, **Advanced Sticky Note**
+- Projects (per paper résumé `iman-resume-Azar-1405.pdf`, see `docs/RESUME-PROJECTS.md`): **Legal Admin Panel**, **IDICorp Service Console**, **Peygirino Customer Management Dashboard**, **Rooz Daily Planner**, **Reservation Panel**
 - Engineering layers: UI, State, Data, API, Architecture, Performance, Accessibility
 - Closing CTA: _"Let's Build Something Meaningful."_
 

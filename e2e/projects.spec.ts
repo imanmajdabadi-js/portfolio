@@ -15,7 +15,7 @@ test('keyboard: View project opens the dialog, Tab stays inside, Esc returns foc
   await trigger.focus();
   await page.keyboard.press('Enter');
 
-  const dialog = page.getByRole('dialog', { name: 'IDICorp' });
+  const dialog = page.getByRole('dialog', { name: 'IDICorp Service Console' });
   await expect(dialog).toBeVisible();
   await expect(dialog.getByText('Problem', { exact: true })).toBeVisible();
   await expect(dialog.getByText('Tech stack', { exact: true })).toBeVisible();
@@ -47,20 +47,20 @@ test('gallery is keyboard operable and null links are hidden', async ({ page }) 
   await ready(page);
   await button(page, 'legal-office').focus();
   await page.keyboard.press('Enter');
-  const dialog = page.getByRole('dialog', { name: 'Legal Office Management System' });
+  const dialog = page.getByRole('dialog', { name: 'Legal Admin Panel' });
   await expect(dialog.getByText('Screenshot 1 of 2')).toBeVisible();
   await dialog.getByRole('button', { name: 'Next screenshot' }).focus();
   await page.keyboard.press('Enter');
   await expect(dialog.getByText('Screenshot 2 of 2')).toBeVisible();
   await expect(dialog.getByRole('link', { name: /Live demo/ })).toHaveCount(0);
-  await expect(dialog.getByRole('link', { name: /Repository/ })).toHaveCount(0);
+  await expect(dialog.getByRole('link', { name: /Repository/ })).toBeVisible();
   await dialog.getByRole('button', { name: 'Next project' }).click();
-  await expect(page.getByRole('dialog', { name: 'IDICorp' })).toBeVisible();
+  await expect(page.getByRole('dialog', { name: 'IDICorp Service Console' })).toBeVisible();
 });
 
 test('deep link opens the project and closing removes the param', async ({ page }) => {
   await page.goto('/en?project=idicorp');
-  const dialog = page.getByRole('dialog', { name: 'IDICorp' });
+  const dialog = page.getByRole('dialog', { name: 'IDICorp Service Console' });
   await expect(dialog).toBeVisible();
   await dialog.getByRole('button', { name: 'Close dialog' }).click();
   await expect(dialog).toBeHidden();
@@ -74,7 +74,7 @@ test('fa deep link works in RTL', async ({ page }) => {
 
 test('axe scan with the dialog open', async ({ page }) => {
   await page.goto('/en?project=idicorp');
-  await expect(page.getByRole('dialog', { name: 'IDICorp' })).toBeVisible();
+  await expect(page.getByRole('dialog', { name: 'IDICorp Service Console' })).toBeVisible();
   const results = await new AxeBuilder({ page }).analyze();
   expect(results.violations).toEqual([]);
 });
@@ -84,7 +84,7 @@ test('tier low / no WebGL: DOM stack of cards, buttons work', async ({ page }) =
   await ready(page);
   await expect(page.locator('#projects article')).toHaveCount(5);
   await button(page, 'peygirino').click();
-  await expect(page.getByRole('dialog', { name: 'Peygirino Client Dashboard' })).toBeVisible();
+  await expect(page.getByRole('dialog', { name: 'Peygirino Customer Management Dashboard' })).toBeVisible();
 });
 
 test('JavaScript disabled: every project and its details are in the HTML', async ({ browser }) => {
@@ -93,11 +93,11 @@ test('JavaScript disabled: every project and its details are in the HTML', async
   await page.goto('/en');
   const section = page.locator('#projects');
   for (const name of [
-    'Legal Office Management System',
+    'Legal Admin Panel',
     'IDICorp',
-    'Peygirino Client Dashboard',
-    'Rooz Persian ToDo',
-    'Advanced Sticky Note',
+    'Peygirino Customer Management Dashboard',
+    'Rooz Daily Planner',
+    'Reservation Panel',
   ]) {
     await expect(section.getByRole('heading', { name, level: 3 })).toBeVisible();
   }

@@ -1,16 +1,17 @@
 # yaml-language-server: $schema=../.schema/shared-projects.json
+# Project tech/links follow the paper résumé (iman-resume-Azar-1405.pdf) exactly.
 - id: legal-office
   order: 1
   year: '2026'
-  tech: ['React', 'TypeScript', 'Redux Toolkit', 'Tailwind CSS', 'Vite']
+  tech: ['React', 'TypeScript', 'UI Architecture', 'RTL']
   screenshots: [legal-office-1, legal-office-2]
   demoUrl: null
-  repoUrl: null
+  repoUrl: 'https://github.com/imanmajdabadi-js/panel-admin'
   featured: true
 - id: idicorp
   order: 2
   year: '2026'
-  tech: ['Next.js', 'React', 'TypeScript', 'Redux Toolkit', 'Tailwind CSS']
+  tech: ['React', 'TypeScript', 'Redux Toolkit', 'WebSocket', 'MUI']
   screenshots: [idicorp-1, idicorp-2]
   demoUrl: 'https://idicrop-challenge.vercel.app/'
   repoUrl: null
@@ -18,7 +19,7 @@
 - id: peygirino
   order: 3
   year: '2026'
-  tech: ['Next.js', 'React', 'TypeScript', 'Redux Toolkit', 'RTK Query', 'i18n']
+  tech: ['React', 'TypeScript', 'Zustand', 'Tailwind CSS']
   screenshots: [peygirino-1, peygirino-2]
   demoUrl: null
   repoUrl: null
@@ -26,16 +27,16 @@
 - id: rooz-todo
   order: 4
   year: '2026'
-  tech: ['React', 'TypeScript', 'Vite', 'Zustand', 'IndexedDB', 'PWA']
+  tech: ['React', 'TypeScript', 'Zustand', 'Three.js']
   screenshots: [rooz-todo-1, rooz-todo-2]
-  demoUrl: null
+  demoUrl: 'https://rooz-gold.vercel.app/'
   repoUrl: 'https://github.com/imanmajdabadi/rooz'
   featured: false
-- id: sticky-note
+- id: reservation-panel
   order: 5
   year: '2026'
-  tech: ['React', 'TypeScript', 'Vite', 'Canvas API', 'Framer Motion', 'Zustand']
-  screenshots: [sticky-note-1, sticky-note-2]
-  demoUrl: null
-  repoUrl: 'https://github.com/imanmajdabadi/sticky-notes'
+  tech: ['React', 'TypeScript', 'MUI', 'date-fns-jalali']
+  screenshots: [reservation-panel-1, reservation-panel-2]
+  demoUrl: 'https://reservation-panel-delta.vercel.app/'
+  repoUrl: null
   featured: false

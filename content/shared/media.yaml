@@ -120,13 +120,15 @@
   height: 1200
   kind: screenshot
   todo: 'TODO: supply rooz-todo-2.avif (16:10, >= 1920px wide)'
-- id: sticky-note-1
-  src: /images/projects/sticky-note-1.jpg
+- id: reservation-panel-1
+  src: /images/placeholders/reservation-panel-1.svg
   width: 1920
   height: 1200
   kind: screenshot
-- id: sticky-note-2
-  src: /images/projects/sticky-note-2.jpg
+  todo: 'TODO: supply reservation-panel-1.avif (16:10, >= 1920px wide)'
+- id: reservation-panel-2
+  src: /images/placeholders/reservation-panel-2.svg
   width: 1920
   height: 1200
   kind: screenshot
+  todo: 'TODO: supply reservation-panel-2.avif (16:10, >= 1920px wide)'
