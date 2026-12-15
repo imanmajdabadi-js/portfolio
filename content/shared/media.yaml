@@ -93,9 +93,9 @@
   height: 1200
   kind: screenshot
 - id: idicorp-1
-  src: /images/projects/idrop-new.jpeg
-  width: 864
-  height: 1152
+  src: /images/projects/idrop-width.jpeg
+  width: 1344
+  height: 756
   kind: screenshot
 - id: idicorp-2
   src: /images/projects/idicorp-2.png
