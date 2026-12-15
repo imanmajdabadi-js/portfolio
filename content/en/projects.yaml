@@ -15,7 +15,7 @@ idicorp:
   tagline: 'A service console with React and TypeScript for managing tasks and testing real-time and streaming endpoints.'
   problem: 'Built as a front-end challenge, focused on a clean state structure, reliable error handling, and a clean, accessible UI.'
   solution: 'Each feature has its own API, types, and slice, so modules stay independent and testable. Async requests use createAsyncThunk with request IDs, so late responses cannot overwrite newer state.'
-  role: 'TODO: exact role in the project not specified.'
+  role: 'Developer'
   architecture:
     - 'Secure login with server-side CAPTCHA and a salted login request. The access token is stored and cleared on logout.'
     - 'Task workspace with smart search (debounce), status filtering, create/edit/delete dialogs, validation, and stale-response protection so an old response never replaces a newer one.'
