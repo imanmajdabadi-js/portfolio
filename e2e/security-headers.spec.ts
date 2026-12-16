@@ -12,6 +12,8 @@ test.describe('security headers + CSP (production build)', () => {
     expect(headers['content-security-policy']).not.toContain("'unsafe-eval'");
     expect(headers['content-security-policy']).toContain("frame-ancestors 'none'");
     expect(headers['strict-transport-security']).toContain('max-age=');
+    expect(headers['strict-transport-security']).toContain('includeSubDomains');
+    expect(headers['strict-transport-security']).toContain('preload');
     expect(headers['x-content-type-options']).toBe('nosniff');
     expect(headers['referrer-policy']).toBe('strict-origin-when-cross-origin');
     expect(headers['permissions-policy']).toContain('camera=()');

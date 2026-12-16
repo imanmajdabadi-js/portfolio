@@ -1,8 +1,10 @@
 'use client';
 
+import { useLocale } from 'next-intl';
 import { useEffect, useRef } from 'react';
 import { SmartImage } from '@/components/SmartImage';
-import type { MediaAsset } from '@/content/types';
+import type { Locale, MediaAsset } from '@/content/types';
+import { localizeText } from '@/lib/mixedText';
 import { experienceStore, type ExperienceState } from '@/experience/store';
 import {
   copyRecede,
@@ -50,6 +52,7 @@ const num = (v: number) => String(Math.round(v * 1000) / 1000);
  * experience store (no per-frame React renders); each value is a pure function of chapter progress.
  */
 export function HeroStage({ words, roles, positioning, portraitId, media }: Props) {
+  const locale = useLocale() as Locale;
   const root = useRef<HTMLDivElement>(null);
   const outer = useRef<Record<LayerId, HTMLDivElement | null>>({
     glow: null,
@@ -245,9 +248,11 @@ export function HeroStage({ words, roles, positioning, portraitId, media }: Prop
             ))}
           </h1>
           <div ref={copy} className="text-scrim max-w-[34rem] space-y-3">
-            <p className="font-display text-accent text-lg font-medium md:text-2xl">{roles}</p>
+            <p className="font-display text-accent text-lg font-medium md:text-2xl">
+              {localizeText(roles, locale)}
+            </p>
             <p className="text-muted text-base [overflow-wrap:anywhere] md:text-lg">
-              {positioning}
+              {localizeText(positioning, locale)}
             </p>
           </div>
         </div>

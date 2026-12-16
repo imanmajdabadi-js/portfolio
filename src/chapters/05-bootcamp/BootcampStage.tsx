@@ -2,6 +2,7 @@
 
 import { useRef, type ReactNode } from 'react';
 import { experienceStore } from '@/experience/store';
+import { localizeText } from '@/lib/mixedText';
 import { seg, useScrub } from '../04-law-to-logic/scrub';
 import { DomStrips } from './DomStrips';
 import { FirstPlaceBadge } from './FirstPlaceBadge';
@@ -91,14 +92,14 @@ export function BootcampStage({
         <div ref={copyRef} className="flex flex-col gap-4">
           {heading}
           <h3 className="font-display text-text text-xl font-medium break-words">
-            {bootcampHeading}
+            {localizeText(bootcampHeading, locale)}
           </h3>
           {body.map((paragraph, i) => (
             <p key={i} className="text-text max-w-prose leading-relaxed break-words">
-              {paragraph}
+              {localizeText(paragraph, locale)}
             </p>
           ))}
-          <p className="text-muted text-sm break-words">{year}</p>
+          <p className="text-muted text-sm break-words">{localizeText(year, locale)}</p>
         </div>
         <div className="relative flex flex-col items-center gap-8 pb-4">
           {badgeLabel && <FirstPlaceBadge locale={locale} label={badgeLabel} institution={institution} />}

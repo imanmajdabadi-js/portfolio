@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { getLocale, getTranslations } from 'next-intl/server';
+import { localizeText } from '@/lib/mixedText';
 import { SmartImage, toMediaMap, type MediaMap } from '@/components/SmartImage';
 import { getContentProvider } from '@/content/provider';
 import type { Locale } from '@/content/schema/common';
@@ -147,21 +148,21 @@ async function HumanContent(props: ChapterSectionProps) {
                 {t('sectionLabel')}
               </h2>
               <h3 className="font-display text-[clamp(2.25rem,5.2vw,5rem)] leading-[1.05] font-semibold break-words ltr:tracking-tight rtl:tracking-tight">
-                {human.heading}
+                {localizeText(human.heading, locale)}
               </h3>
               <div className="flex max-w-[64ch] flex-col gap-5 text-lg leading-relaxed">
                 {human.paragraphs.map((p, i) => (
                   <p key={i} className={`break-words ${i === 0 ? styles.dropCap : ''}`}>
-                    {p}
+                    {localizeText(p, locale)}
                   </p>
                 ))}
               </div>
               <blockquote className="border-accent font-display border-s-4 ps-6 text-[clamp(1.5rem,2.8vw,2.5rem)] leading-snug break-words">
-                {human.pullQuote}
+                {localizeText(human.pullQuote, locale)}
               </blockquote>
 
               {/* Personality concepts */}
-              <div className={styles.personalityRow} role="list" aria-label={t('personalities.label')}>
+              <div className={styles.personalityRow} role="group" aria-label={t('personalities.label')}>
                 {personalities.map((p) => (
                   <PersonalityPill
                     key={p.key}

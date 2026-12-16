@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, type ReactNode } from 'react';
+import { localizeText } from '@/lib/mixedText';
 import { CodeGrid } from './CodeGrid';
 import { scrambleResolve } from './scramble';
 import { seg, smooth, useScrub } from './scrub';
@@ -78,7 +79,7 @@ export function LawToLogicStage({ heading, fromLabel, toLabel, body, locale }: P
             ref={fromRefEl}
             className="border-accent text-muted max-w-full border-s-2 ps-4 font-mono text-sm font-medium tracking-[0.18em] break-words uppercase"
           >
-            {fromLabel}
+            {localizeText(fromLabel, locale)}
           </p>
           <div className="flex flex-col gap-4">
             {body.map((paragraph, i) => (
@@ -89,14 +90,14 @@ export function LawToLogicStage({ heading, fromLabel, toLabel, body, locale }: P
                 }}
                 className="text-text max-w-prose text-base leading-relaxed break-words"
               >
-                {paragraph}
+                {localizeText(paragraph, locale)}
               </p>
             ))}
           </div>
         </div>
         <div ref={toWrapRef} className="min-h-[3.5rem]" data-testid="law-to-label">
           {/* Screen readers and crawlers always get the final text. */}
-          <span className="sr-only">{toLabel}</span>
+          <span className="sr-only">{localizeText(toLabel, locale)}</span>
           <span
             ref={toVisualRef}
             aria-hidden="true"

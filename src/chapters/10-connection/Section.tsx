@@ -74,7 +74,9 @@ export async function Section({ title, hideTitle = false, children }: ChapterSec
       data-chapter={definition.id}
       aria-labelledby={headingId}
       style={{ minHeight: `${definition.length * 100}svh` }}
-      className="relative"
+      // EmailStage's 3D slabs fan past the inline-start edge; clip at the full-width section
+      // (never at the stage, which would crop the visible fan) so RTL scrollWidth stays bounded.
+      className="relative overflow-x-clip"
     >
       <div className="mx-auto flex min-h-svh w-full max-w-6xl flex-col justify-center gap-12 px-6 py-24 md:px-10">
         <h2 id={headingId} className={hideTitle ? 'sr-only' : 'text-muted text-sm tracking-wide'}>
@@ -82,7 +84,7 @@ export async function Section({ title, hideTitle = false, children }: ChapterSec
         </h2>
 
         <p className="text-muted max-w-2xl text-lg leading-relaxed [overflow-wrap:anywhere]">
-          <RevealWords text={contact.intro} />
+          <RevealWords text={contact.intro} locale={locale} />
         </p>
 
         {email && <EmailStage email={email} label={t('links.email')} />}

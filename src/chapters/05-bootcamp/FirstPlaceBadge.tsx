@@ -2,6 +2,7 @@
 
 import { useRef } from 'react';
 import { formatNumber } from '@/content/format';
+import { localizeText } from '@/lib/mixedText';
 import { seg, smooth, useScrub } from '../04-law-to-logic/scrub';
 
 interface Props {
@@ -132,10 +133,10 @@ export function FirstPlaceBadge({ locale, label, institution }: Props) {
           {numeral}
         </span>
         <span className="text-text mt-1 max-w-full text-sm font-medium tracking-widest break-words uppercase">
-          {label}
+          {localizeText(label, locale)}
         </span>
         <span className="text-muted mt-1 max-w-full text-xs break-words">
-          <bdi>{institution}</bdi>
+          {localizeText(institution, locale)}
         </span>
       </div>
     </div>

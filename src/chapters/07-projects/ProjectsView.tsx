@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import {
   useCallback,
   useEffect,
@@ -11,10 +11,11 @@ import {
 } from 'react';
 import { Dialog } from '@/components/Dialog';
 import { SmartImage, toMediaMap } from '@/components/SmartImage';
-import type { MediaAsset, Project } from '@/content/types';
+import type { Locale, MediaAsset, Project } from '@/content/types';
 import { useTier } from '@/experience/hooks';
 import { refreshScroll } from '@/experience/scroll';
 import { experienceStore, useExperience } from '@/experience/store';
+import { localizeText } from '@/lib/mixedText';
 import { useDirection } from '@/lib/rtl';
 import { registerFocusPose } from '@/scene/timeline';
 import { definition } from './definition';
@@ -82,6 +83,7 @@ function ProjectArticle({
   register,
 }: ArticleProps) {
   const t = useTranslations('common');
+  const locale = useLocale() as Locale;
   const headingId = `project-${project.id}-title`;
   const rail = variant === 'rail';
   const firstShot = project.screenshots.find((id) => mediaMap[id]);
@@ -111,10 +113,10 @@ function ProjectArticle({
         id={headingId}
         className={`font-display break-words ${rail ? (active ? 'text-xl' : 'text-muted text-base') : 'text-xl'}`}
       >
-        <bdi>{project.name}</bdi>
+        {localizeText(project.name, locale)}
       </h3>
       <div className={quiet ? 'sr-only' : 'grid gap-2'}>
-        <p className="text-muted break-words">{project.tagline}</p>
+        <p className="text-muted break-words">{localizeText(project.tagline, locale)}</p>
         <TechTags tech={project.tech} />
       </div>
       <div
@@ -133,7 +135,7 @@ function ProjectArticle({
           >
             {t('viewProject')}
             <span className="sr-only">
-              : <bdi>{project.name}</bdi>
+              : {localizeText(project.name, locale)}
             </span>
           </button>
         )}
@@ -162,6 +164,7 @@ interface Props {
  */
 export function ProjectsView({ projects, media, headingId, title, hideTitle }: Props) {
   const t = useTranslations('projects');
+  const locale = useLocale() as Locale;
   const hydrated = useHydrated();
   const tier = useTier();
   const webgl = useExperience((s) => s.webgl);
@@ -272,16 +275,21 @@ export function ProjectsView({ projects, media, headingId, title, hideTitle }: P
     const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-stack-index]'));
     const update = () => {
       const vh = window.innerHeight || 1;
-      for (const el of cards) {
+      // Read every card rect before writing styles so scroll updates do not interleave
+      // getBoundingClientRect (forced layout/style) with transform writes per card.
+      const offsets = cards.map((el) => {
         const r = el.getBoundingClientRect();
-        const offset = (r.top + r.height / 2 - vh / 2) / vh;
+        return (r.top + r.height / 2 - vh / 2) / vh;
+      });
+      cards.forEach((el, i) => {
+        const offset = offsets[i]!;
         const tr = stackTransform(offset, Number(el.dataset.stackIndex), sign);
         el.style.transform = `translate3d(${tr.tx}px, 0, ${tr.tz}px) rotateY(${tr.rotY}deg) scale(${tr.scale})`;
         // The centred card must paint (and hit-test) above its transformed neighbours:
         // sibling transforms overlap slightly, and DOM order alone would let the next
         // card cover the active card's button.
         el.style.zIndex = String(100 - Math.round(Math.abs(offset) * 100));
-      }
+      });
     };
     update();
     const unsub = experienceStore.subscribe(update);
@@ -362,7 +370,7 @@ export function ProjectsView({ projects, media, headingId, title, hideTitle }: P
       <Dialog
         open={current !== null}
         onClose={close}
-        title={current?.name ?? ''}
+        title={current ? localizeText(current.name, locale) : ''}
         className="bg-surface text-text border-line m-auto h-svh max-h-svh w-svw max-w-none overflow-auto border p-4 backdrop:bg-black/70 md:h-auto md:max-h-[90svh] md:w-[min(94vw,56rem)] md:rounded-2xl md:p-6"
       >
         {current && (

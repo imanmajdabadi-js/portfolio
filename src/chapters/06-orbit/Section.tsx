@@ -3,6 +3,7 @@ import { SmartImage, toMediaMap } from '@/components/SmartImage';
 import { getContentProvider } from '@/content/provider';
 import { formatRange } from '@/content/format';
 import type { Locale } from '@/i18n/config';
+import { localizeText } from '@/lib/mixedText';
 import type { ChapterSectionProps } from '../types';
 import { definition } from './definition';
 import { timeDateTime } from './dates';
@@ -49,20 +50,18 @@ async function OrbitContent() {
     <>
       {entries.map((e) => (
         <article key={e.id} id={`orbit-entry-${e.id}`} aria-labelledby={`orbit-entry-${e.id}-h`}>
-          <h3 id={`orbit-entry-${e.id}-h`}>
-            <bdi>{e.company}</bdi>
-          </h3>
-          <p>{e.role}</p>
+          <h3 id={`orbit-entry-${e.id}-h`}>{localizeText(e.company, locale)}</h3>
+          <p>{localizeText(e.role, locale)}</p>
           <p>
             <time dateTime={e.dateTime ?? undefined}>{e.range}</time>
           </p>
-          <p>{e.summary}</p>
+          <p>{localizeText(e.summary, locale)}</p>
           {e.achievements.length > 0 && (
             <>
               <p>{t('achievements')}</p>
               <ul>
                 {e.achievements.map((a, i) => (
-                  <li key={i}>{a}</li>
+                  <li key={i}>{localizeText(a, locale)}</li>
                 ))}
               </ul>
             </>
@@ -78,7 +77,7 @@ async function OrbitContent() {
         <SmartImage mediaId={site.portraitId} media={mediaMap} sizes="64px" />
       </span>
       <span className="font-display max-w-40 text-sm break-words text-[var(--text)]">
-        <bdi>{site.name}</bdi>
+        {localizeText(site.name, locale)}
       </span>
     </>
   );

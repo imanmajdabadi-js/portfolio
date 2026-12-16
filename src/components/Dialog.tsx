@@ -8,7 +8,7 @@ interface Props {
   open: boolean;
   onClose: () => void;
   /** Visible heading; also the dialog's accessible name (aria-labelledby). */
-  title: string;
+  title: ReactNode;
   children: ReactNode;
   className?: string;
 }

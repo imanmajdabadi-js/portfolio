@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import {
   useCallback,
   useEffect,
@@ -10,6 +10,8 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from 'react';
+import type { Locale } from '@/i18n/config';
+import { localizeText } from '@/lib/mixedText';
 import { useTier } from '@/experience/hooks';
 import { scrollToChapter } from '@/experience/scroll';
 import { experienceStore, useExperience } from '@/experience/store';
@@ -54,6 +56,7 @@ const SCROLL_DURATION = 0.6;
 
 export function OrbitStage({ entries, core, articles }: Props) {
   const t = useTranslations('orbit');
+  const locale = useLocale() as Locale;
   const n = entries.length;
   const dir = useExperience((s) => s.dir);
   const webgl = useExperience((s) => s.webgl);
@@ -285,9 +288,7 @@ export function OrbitStage({ entries, core, articles }: Props) {
                 onClick={() => select(i)}
                 className="pointer-events-auto block size-full cursor-pointer overflow-hidden rounded-full border border-[var(--line)] bg-[var(--surface)] transition-colors group-data-[mode=3d]:border-transparent group-data-[mode=3d]:bg-transparent hover:border-[var(--accent-2)] aria-[current=true]:border-[var(--accent)] group-data-[mode=3d]:aria-[current=true]:border-transparent"
               >
-                <span className="sr-only">
-                  <bdi>{e.company}</bdi>
-                </span>
+                <span className="sr-only">{localizeText(e.company, locale)}</span>
                 <span className="block size-full opacity-100 group-data-[mode=3d]:opacity-0 [&_img]:size-full [&_img]:object-cover">
                   {e.logo}
                 </span>
@@ -297,8 +298,10 @@ export function OrbitStage({ entries, core, articles }: Props) {
         </ol>
 
         <div
-          className="pointer-events-auto absolute inset-x-4 bottom-4 z-20 grid max-h-[42svh] overflow-y-auto md:inset-x-auto md:end-10 md:top-1/2 md:bottom-auto md:max-h-[70svh] md:w-[min(26rem,36vw)] md:-translate-y-1/2"
+          className="pointer-events-auto absolute inset-x-4 bottom-4 z-20 grid max-h-[42svh] overflow-y-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] md:inset-x-auto md:end-10 md:top-1/2 md:bottom-auto md:max-h-[70svh] md:w-[min(26rem,36vw)] md:-translate-y-1/2"
           data-orbit-panel
+          // Scrollable panel: keyboard focus lets arrow keys scroll it (axe scrollable-region-focusable).
+          tabIndex={0}
         >
           {entries.map((e, i) => {
             const on = i === shown;
@@ -316,10 +319,14 @@ export function OrbitStage({ entries, core, articles }: Props) {
                   <time dateTime={e.dateTime ?? undefined}>{e.range}</time>
                 </p>
                 <h3 className="font-display mt-1 text-xl break-words text-[var(--text)]">
-                  <bdi>{e.company}</bdi>
+                  {localizeText(e.company, locale)}
                 </h3>
-                <p className="mt-1 break-words text-[var(--accent-2-ink)]">{e.role}</p>
-                <p className="mt-3 break-words text-[var(--muted)]">{e.summary}</p>
+                <p className="mt-1 break-words text-[var(--accent-2-ink)]">
+                  {localizeText(e.role, locale)}
+                </p>
+                <p className="mt-3 break-words text-[var(--muted)]">
+                  {localizeText(e.summary, locale)}
+                </p>
                 {e.achievements.length > 0 && (
                   <>
                     <p className="mt-4 text-xs text-[var(--muted)] uppercase">
@@ -327,7 +334,7 @@ export function OrbitStage({ entries, core, articles }: Props) {
                     </p>
                     <ul className="mt-1 list-disc ps-5 text-sm break-words text-[var(--text)]">
                       {e.achievements.map((a, k) => (
-                        <li key={k}>{a}</li>
+                        <li key={k}>{localizeText(a, locale)}</li>
                       ))}
                     </ul>
                   </>
@@ -338,7 +345,7 @@ export function OrbitStage({ entries, core, articles }: Props) {
         </div>
 
         <div aria-live="polite" aria-atomic="true" className="sr-only">
-          {announce}
+          {localizeText(announce, locale)}
         </div>
       </div>
 

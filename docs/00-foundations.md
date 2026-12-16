@@ -307,7 +307,7 @@ The RFP asks for moodboards and `.blend` files. Those are replaced here by concr
 | `--surface`   | `#10131A` | `#FFFFFF` |
 | `--surface-2` | `#171B25` | `#ECEAE4` |
 | `--text`      | `#EDEFF5` | `#12141A` |
-| `--muted`     | `#8A90A2` | `#5B6070` |
+| `--muted`     | `#9096A8` | `#5B6070` |
 | `--line`      | `#2A3040` | `#D6D3CB` |
 | `--accent`    | `#6C8CFF` | `#3A55E0` |
 | `--accent-2`  | `#3EE6C4` | `#0F9D82` |

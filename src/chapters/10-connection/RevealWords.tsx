@@ -2,9 +2,12 @@
 
 import { useEffect, useRef } from 'react';
 import { experienceStore } from '@/experience/store';
+import type { Locale } from '@/i18n/config';
+import { localizeText } from '@/lib/mixedText';
 
 interface Props {
   text: string;
+  locale: Locale;
   /** Progress at which the first word starts / the last word finishes (chapter 10 progress). */
   start?: number;
   end?: number;
@@ -18,7 +21,7 @@ const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
  * HTML is fully visible; styles are written straight to the DOM, so there are no re-renders.
  * Under reduced motion the words stay put and just crossfade in with the chapter.
  */
-export function RevealWords({ text, start = 0, end = 0.4, className }: Props) {
+export function RevealWords({ text, locale, start = 0, end = 0.4, className }: Props) {
   const root = useRef<HTMLSpanElement>(null);
   const words = text.split(/\s+/).filter(Boolean);
 
@@ -53,7 +56,7 @@ export function RevealWords({ text, start = 0, end = 0.4, className }: Props) {
       {words.map((w, i) => (
         <span key={i}>
           <span data-word className="inline-block will-change-transform">
-            {w}
+            {localizeText(w, locale)}
           </span>
           {i < words.length - 1 ? ' ' : null}
         </span>

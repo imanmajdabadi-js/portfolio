@@ -1,6 +1,7 @@
 import { getLocale } from 'next-intl/server';
 import { getContentProvider } from '@/content/provider';
 import { localeDir } from '@/i18n/config';
+import { localizeText } from '@/lib/mixedText';
 import type { ChapterSectionProps } from '../types';
 import { definition } from './definition';
 import { LayersView } from './LayersView';
@@ -21,7 +22,9 @@ async function LayersBody() {
   const dir = localeDir[locale];
   return (
     <>
-      <p className="text-muted text-scrim max-w-xl break-words">{engineering.intro}</p>
+      <p className="text-muted text-scrim max-w-xl break-words">
+        {localizeText(engineering.intro, locale)}
+      </p>
       <LayersView layers={layers} dir={dir} />
     </>
   );

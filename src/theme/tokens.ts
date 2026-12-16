@@ -9,7 +9,8 @@ export const palette = {
     surface: '#10131A',
     'surface-2': '#171B25',
     text: '#EDEFF5',
-    muted: '#8A90A2',
+    // #9096A8 (was #8A90A2): keeps scrolled, partially faded copy >= 4.5:1 on --bg in dark mode.
+    muted: '#9096A8',
     line: '#2A3040',
     accent: '#6C8CFF',
     'accent-2': '#3EE6C4',

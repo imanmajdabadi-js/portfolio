@@ -29,7 +29,10 @@ export function SmartImage({ mediaId, media, className, sizes, priority = false 
       alt={asset.alt}
       sizes={sizes}
       className={className}
-      priority={priority}
+      // Next 16: `preload` replaces the deprecated `priority`; the LCP image also needs an
+      // explicit `fetchPriority="high"` so the browser prioritises its request.
+      preload={priority}
+      fetchPriority={priority ? 'high' : undefined}
       loading={priority ? undefined : 'lazy'}
     />
   );

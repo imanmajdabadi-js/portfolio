@@ -1,9 +1,10 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { SmartImage, type MediaMap } from '@/components/SmartImage';
-import type { Project } from '@/content/types';
+import type { Locale, Project } from '@/content/types';
+import { localizeText } from '@/lib/mixedText';
 import { useDirection } from '@/lib/rtl';
 
 const SWIPE_PX = 40;
@@ -112,6 +113,7 @@ function Gallery({
 }
 
 export function TechTags({ tech }: { tech: string[] }) {
+  const locale = useLocale() as Locale;
   return (
     <ul className="flex flex-wrap gap-2">
       {tech.map((item) => (
@@ -119,7 +121,7 @@ export function TechTags({ tech }: { tech: string[] }) {
           key={item}
           className="border-line text-muted rounded-full border px-3 py-1 text-xs break-words"
         >
-          <bdi>{item}</bdi>
+          {localizeText(item, locale)}
         </li>
       ))}
     </ul>
@@ -156,26 +158,27 @@ export function ProjectBody({
   inline?: boolean;
 }) {
   const t = useTranslations();
+  const locale = useLocale() as Locale;
   return (
     <div className="grid gap-5">
       <Gallery project={project} media={media} showAll={inline} />
-      <p className="text-muted break-words">{project.tagline}</p>
+      <p className="text-muted break-words">{localizeText(project.tagline, locale)}</p>
       <dl className="grid gap-4">
         <div>
           <dt className="font-display text-text mb-1">{t('common.problem')}</dt>
-          <dd className="text-muted break-words">{project.problem}</dd>
+          <dd className="text-muted break-words">{localizeText(project.problem, locale)}</dd>
         </div>
         <div>
           <dt className="font-display text-text mb-1">{t('common.solution')}</dt>
-          <dd className="text-muted break-words">{project.solution}</dd>
+          <dd className="text-muted break-words">{localizeText(project.solution, locale)}</dd>
         </div>
         <div>
           <dt className="font-display text-text mb-1">{t('common.role')}</dt>
-          <dd className="text-muted break-words">{project.role}</dd>
+          <dd className="text-muted break-words">{localizeText(project.role, locale)}</dd>
         </div>
         <div>
           <dt className="font-display text-text mb-1">{t('projects.year')}</dt>
-          <dd className="text-muted break-words">{project.year}</dd>
+          <dd className="text-muted break-words">{localizeText(project.year, locale)}</dd>
         </div>
       </dl>
       <div>
@@ -186,7 +189,7 @@ export function ProjectBody({
         <p className="font-display text-text mb-2">{t('common.architecture')}</p>
         <ul className="text-muted list-disc ps-5 break-words">
           {project.architecture.map((note) => (
-            <li key={note}>{note}</li>
+            <li key={note}>{localizeText(note, locale)}</li>
           ))}
         </ul>
       </div>

@@ -1,9 +1,11 @@
 'use client';
 
-import { useFormatter, useTranslations } from 'next-intl';
+import { useLocale, useFormatter, useTranslations } from 'next-intl';
 import { useEffect, useRef, type CSSProperties } from 'react';
 import { experienceStore, useExperience } from '@/experience/store';
 import { scrollToChapter } from '@/experience/scroll';
+import type { Locale } from '@/i18n/config';
+import { localizeText } from '@/lib/mixedText';
 import { LAYER_COUNT, activeLayer, explodeAmount, segmentCenter } from './math';
 
 export interface LayerView {
@@ -80,6 +82,7 @@ function CardStack({ layers, active }: { layers: LayerView[]; active: number; di
 /** Sticky engineering-layers panel: ordered list, mini-map and (low tier) CSS 3D card stack. */
 export function LayersView({ layers, dir }: { layers: LayerView[]; dir: 'ltr' | 'rtl' }) {
   const t = useTranslations('layers');
+  const locale = useLocale() as Locale;
   const format = useFormatter();
   const active = useExperience((s) => activeLayer(s.chapterProgress.layers));
   const pad = (n: number) => format.number(n, { minimumIntegerDigits: 2, useGrouping: false });
@@ -114,7 +117,7 @@ export function LayersView({ layers, dir }: { layers: LayerView[]; dir: 'ltr' | 
                       on ? 'text-text text-xl font-semibold' : 'text-muted text-sm'
                     }`}
                   >
-                    {l.title}
+                    {localizeText(l.title, locale)}
                   </h3>
                 </div>
                 <div
@@ -123,14 +126,16 @@ export function LayersView({ layers, dir }: { layers: LayerView[]; dir: 'ltr' | 
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="text-text mt-2 text-sm break-words">{l.description}</p>
+                    <p className="text-text mt-2 text-sm break-words">
+                      {localizeText(l.description, locale)}
+                    </p>
                     <ul aria-label={t('skills')} className="mt-3 flex flex-wrap gap-2 pb-1">
                       {l.skills.map((s, k) => (
                         <li
                           key={k}
                           className="border-line text-muted max-w-full rounded-full border px-3 py-1 text-xs break-words"
                         >
-                          {s}
+                          {localizeText(s, locale)}
                         </li>
                       ))}
                     </ul>

@@ -50,7 +50,10 @@ for (const locale of ['en', 'fa'] as const) {
     await page.goto(`/${locale}`);
     await scrollToChapterFraction(page, 'bootcamp', 1);
     const badge = page.getByRole('img', {
-      name: locale === 'en' ? '1st in class — Bamdad Bootcamp' : /بامداد/,
+      name:
+        locale === 'en'
+          ? 'Top Student in Class — Bamdad Institute of Science and Technology'
+          : /رتبه اول کلاس.*دانش و فناوری بامداد/,
     });
     await expect(badge).toBeVisible();
   });

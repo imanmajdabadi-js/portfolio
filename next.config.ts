@@ -14,6 +14,9 @@ const isProd = process.env.NODE_ENV === 'production';
  * 'unsafe-inline' for scripts. No 'unsafe-eval' in production; 'wasm-unsafe-eval' is required for
  * the Draco/Basis WASM decoders (self-hosted under /draco and /basis). 'blob:' covers the states
  * worker and three's texture/worker helpers. No audio/video, plugins, frames or third parties.
+ * Trusted Types (`require-trusted-types-for 'script'`) is intentionally NOT enabled: React's
+ * hydration of the ThemeScript and JSON-LD `dangerouslySetInnerHTML` nodes breaks under it
+ * (verified: data-theme never set, hydration detaches). Revisit once Next/React support it.
  */
 const csp = [
   "default-src 'self'",
@@ -35,7 +38,9 @@ const csp = [
 
 const securityHeaders = [
   { key: 'Content-Security-Policy', value: csp },
-  { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains' },
+  // preload is a submission signal only; it has no effect until the domain is added at
+  // hstspreload.org (requires HTTPS on the apex and every subdomain).
+  { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'X-Frame-Options', value: 'DENY' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
