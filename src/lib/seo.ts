@@ -80,7 +80,7 @@ export function buildJsonLd({ locale, site, biography, experience, projects }: J
     name: real(site.name),
     jobTitle: real(site.roles[0]),
     url: `${base}/${locale}`,
-    alternateName: ['Iman Majdabadi', 'ایمان مجدآبادی'],
+    alternateName: ['Iman Farahani', 'ایمان فراهانی'],
     knowsAbout: ['React', 'Next.js', 'TypeScript', 'Frontend Architecture', 'Web Accessibility'],
     sameAs: sameAs.length ? sameAs : undefined,
     alumniOf: institution ? { '@type': 'EducationalOrganization', name: institution } : undefined,

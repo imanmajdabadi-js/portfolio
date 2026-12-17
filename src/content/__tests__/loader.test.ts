@@ -12,7 +12,7 @@ describe('loader', () => {
     const en = await loadLocale('en', VALID_FIXTURE);
     const fa = await loadLocale('fa', VALID_FIXTURE);
     expect(en.site.name).toBe('Iman Farahani');
-    expect(fa.site.name).toBe('ایمان فرهانی');
+    expect(fa.site.name).toBe('ایمان فراهانی');
     expect(en.site.email).toMatch(/^TODO:/);
     // shared + locale fields are merged by id
     expect(en.projects[0]).toMatchObject({

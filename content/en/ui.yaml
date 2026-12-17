@@ -6,7 +6,7 @@ orbit:
 nav:
   label: Main navigation
   chapters: Chapters
-  openMenu: Open menu
+  openMenu: menu
   closeMenu: Close menu
 theme:
   label: Theme

@@ -42,7 +42,7 @@ test('mobile menu dialog keyboard flow', async ({ page }) => {
   await page.goto('/en');
   // Wait for hydration so the Enter key reaches the React handler.
   await page.locator('ol[data-ready="true"]').first().waitFor({ state: 'attached' });
-  const open = page.getByRole('button', { name: 'Open menu' });
+  const open = page.getByRole('button', { name: 'menu' });
   await open.focus();
   await page.keyboard.press('Enter');
   const dialog = page.getByRole('dialog');

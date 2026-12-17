@@ -3,7 +3,7 @@ _meta:
 nav:
   label: ناوبری اصلی
   chapters: فصل‌ها
-  openMenu: باز کردن منو
+  openMenu: منو
   closeMenu: بستن منو
 theme:
   label: پوسته

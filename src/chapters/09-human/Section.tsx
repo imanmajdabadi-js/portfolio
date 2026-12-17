@@ -96,10 +96,11 @@ const PersonalityIcons = {
 async function HumanContent(props: ChapterSectionProps) {
   const locale = (await getLocale()) as Locale;
   const cp = getContentProvider();
-  const [human, mediaList, t] = await Promise.all([
+  const [human, mediaList, t, site] = await Promise.all([
     cp.getHuman(locale),
     cp.getMedia(locale),
     getTranslations({ locale, namespace: 'human' }),
+    cp.getSite(locale),
   ]);
   const media = toMediaMap(mediaList);
   const ids = human.photos.filter((id) => media[id]);
@@ -176,7 +177,7 @@ async function HumanContent(props: ChapterSectionProps) {
               <div className={styles.signatureWrapper} aria-hidden="true">
                 <SignatureWrapper />
                 <p className={styles.signatureLabel}>
-                  {locale === 'fa' ? 'ایمان فرهانی' : 'Iman Farahani'}
+                  {site.name}
                 </p>
               </div>
             </div>
