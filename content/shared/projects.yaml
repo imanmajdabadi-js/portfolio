@@ -30,7 +30,7 @@
   tech: ['React', 'TypeScript', 'Vite', 'Zustand', 'IndexedDB', 'PWA']
   screenshots: [rooz-todo-1, rooz-todo-2]
   demoUrl: 'https://rooz-mocha.vercel.app/'
-  repoUrl: 'https://github.com/imanmajdabadi/rooz'
+  repoUrl: null
   featured: false
 - id: sticky-note
   order: 5
@@ -38,5 +38,5 @@
   tech: ['React', 'TypeScript', 'Vite', 'Canvas API', 'Framer Motion', 'Zustand']
   screenshots: [sticky-note-1, sticky-note-2]
   demoUrl: 'https://advanced-sticky-note.vercel.app/'
-  repoUrl: 'https://github.com/imanmajdabadi/sticky-notes'
+  repoUrl: null
   featured: false
