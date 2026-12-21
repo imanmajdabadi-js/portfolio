@@ -79,40 +79,35 @@
   kind: logo
   todo: 'Using actual logo from public/Logos/'
 - id: legal-office-1
-  src: /images/placeholders/legal-office-1.svg
+  src: /images/projects/legal-office-1.jpg
   width: 1920
   height: 1200
   kind: screenshot
-  todo: 'TODO: supply legal-office-1.avif (16:10, >= 1920px wide)'
 - id: legal-office-2
-  src: /images/placeholders/legal-office-2.svg
+  src: /images/projects/legal-office-2.jpg
   width: 1920
   height: 1200
   kind: screenshot
-  todo: 'TODO: supply legal-office-2.avif (16:10, >= 1920px wide)'
 - id: idicorp-1
-  src: /images/projects/idicorp-1.png
-  width: 1227
-  height: 787
+  src: /images/projects/idicorp-1.jpg
+  width: 1920
+  height: 1200
   kind: screenshot
 - id: idicorp-2
-  src: /images/placeholders/idicorp-2.svg
+  src: /images/projects/idicorp-2.png
   width: 1920
   height: 1200
   kind: screenshot
-  todo: 'TODO: supply idicorp-2.avif (16:10, >= 1920px wide)'
 - id: peygirino-1
-  src: /images/placeholders/peygirino-1.svg
+  src: /images/projects/peygirino-1.jpg
   width: 1920
   height: 1200
   kind: screenshot
-  todo: 'TODO: supply peygirino-1.avif (16:10, >= 1920px wide)'
 - id: peygirino-2
-  src: /images/placeholders/peygirino-2.svg
+  src: /images/projects/peygirino-2.jpg
   width: 1920
   height: 1200
   kind: screenshot
-  todo: 'TODO: supply peygirino-2.avif (16:10, >= 1920px wide)'
 - id: rooz-todo-1
   src: /images/placeholders/rooz-todo-1.svg
   width: 1920
@@ -126,14 +121,12 @@
   kind: screenshot
   todo: 'TODO: supply rooz-todo-2.avif (16:10, >= 1920px wide)'
 - id: sticky-note-1
-  src: /images/placeholders/sticky-note-1.svg
+  src: /images/projects/sticky-note-1.jpg
   width: 1920
   height: 1200
   kind: screenshot
-  todo: 'TODO: supply sticky-note-1.avif (16:10, >= 1920px wide)'
 - id: sticky-note-2
-  src: /images/placeholders/sticky-note-2.svg
+  src: /images/projects/sticky-note-2.jpg
   width: 1920
   height: 1200
   kind: screenshot
-  todo: 'TODO: supply sticky-note-2.avif (16:10, >= 1920px wide)'
